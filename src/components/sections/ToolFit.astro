@@ -26,8 +26,9 @@ const toolFitRows: ToolFitRow[] = [
   {
     situation: "1 つの機能を仕様から実装まで素早く作りたい",
     tool: "Spec Kit（新規開発）、OpenSpec（既存コードへの変更）、Kiro（IDE の中で承認しながら）",
+    // 正本は specdojo-philosophy の「近い概念との関係」の SDD の行（上流・併用）。
     relationship:
-      "工程が違う。SpecDojo はその上流で、プロダクトの要求・仕様を決めて保つ",
+      "併用。SpecDojo はその上流で、SDD が入力とする要求・仕様・設計を整え、判断の記録と運用中の維持まで扱う",
   },
   {
     situation: "多数の AI agent に作業を配り、並行して大量に回したい",
@@ -65,10 +66,14 @@ const toolSources: ToolSource[] = [
 ---
 
 <section id="tool-fit" class="mt-20">
-  <h2 class="text-headline-medium text-on-surface">何に困ったら、何を使う？</h2>
+  <p class="text-label-large text-primary">何に困ったら、何を使う？</p>
+  <h2 class="mt-2 text-headline-medium text-on-surface">
+    既存の道具と、競うよりつなぐ
+  </h2>
   <p class="mt-4 text-body-large text-on-surface">
-    ツールに優劣をつけるのではなく、いま解きたい困りごとから選びます。SpecDojo
-    はほかのツールを置き換えるものではなく、判断と理由を残す役割で組み合わせられます。
+    SpecDojo
+    は、ほかの開発ツールを置き換えることを目指していません。いま解きたい困りごとから道具を選び、SpecDojo
+    は判断と理由を残す役割で組み合わせます。大切なのはツールを統一することではなく、ツールが変わっても、何を決めたかが失われないことです。
   </p>
 
   <ul class="mt-6 space-y-4 md:hidden">
