@@ -2,6 +2,8 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
+import Closing from "../components/sections/Closing.astro";
+import Collaboration from "../components/sections/Collaboration.astro";
 import GetStarted from "../components/sections/GetStarted.astro";
 import Hero from "../components/sections/Hero.astro";
 import NextSteps from "../components/sections/NextSteps.astro";
@@ -12,18 +14,20 @@ import ToolFit from "../components/sections/ToolFit.astro";
 ---
 
 <BaseLayout
-  title="SpecDojo — 記して、形にして、磨き続ける。"
-  description="SpecDojo は、迷っていることを記帳し、決めたことを要求・要件・仕様へ形にし、後日の変更も同じ台帳に残すための CLI です。いつでも、どこからでも始められ、使うほど育ちます。"
+  title="SpecDojo — 人類最大の借金、理解の負債。記して、形にして、磨き続ける。"
+  description="SpecDojo は、Continuous Specification Engineering（CSpE）の道場です。判断とその理由を記し、要求・仕様・設計の成果物に形にし、変更に合わせて磨き続けることで、理解の負債を増やさない開発を支えます。"
 >
   <SiteHeader />
   <main class="mx-auto max-w-5xl px-6 py-16">
     <Hero />
     <Problems />
     <RegisterTypes />
+    <Collaboration />
     <ToolFit />
     <GetStarted />
     <NextSteps />
     <Roadmap />
+    <Closing />
   </main>
   <SiteFooter />
 </BaseLayout>
