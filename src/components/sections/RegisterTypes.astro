@@ -11,7 +11,7 @@ type PlanModeComparisonRow = {
   register: string;
 };
 
-// register の 8 種類。最初の一歩として入りやすい todo を先頭にし、先頭の 3 種類を大きく見せる。
+// register の 9 種類。最初の一歩として入りやすい todo を先頭にし、先頭の 3 種類を大きく見せる。
 // 各説明は pjr-rulebook の item_type 別終端基準と登録簿運用ガイドの種類の表に合わせる。
 const primaryRegisterTypes: RegisterType[] = [
   {
@@ -57,6 +57,11 @@ const secondaryRegisterTypes: RegisterType[] = [
     title: "記録として残す",
     body: "観測や分析を残します。終わらせず、新しい事実を書き足していきます。",
   },
+  {
+    type: "handoff",
+    title: "セッション・LLM の切り替えの引き継ぎ",
+    body: "セッションや LLM を切り替えるときに、進行中のことと注意点を残します。次のセッションが読んで受け取ったら閉じます。",
+  },
 ];
 
 const planModeComparisonRows: PlanModeComparisonRow[] = [
@@ -69,7 +74,7 @@ const planModeComparisonRows: PlanModeComparisonRow[] = [
     aspect: "種類",
     planMode: "種別の区別なし（Markdown の自由記述）",
     register:
-      "8 つの種別（todo・decision・issue・epic・question・risk・change-request・note）で用途と終わり方を分ける",
+      "9 つの種別（todo・decision・issue・epic・question・risk・change-request・note・handoff）で用途と終わり方を分ける",
   },
   {
     aspect: "状態の遷移",
@@ -107,7 +112,7 @@ const planModeComparisonRows: PlanModeComparisonRow[] = [
   </p>
   <p class="mt-4 text-body-large text-on-surface">
     register（登録簿）は、プロジェクトで起きたことを 1
-    件ずつ起票して記録を集める台帳です。種類は 8 つあります。まずは todo
+    件ずつ起票して記録を集める台帳です。種類は 9 つあります。まずは todo
     から始め、慣れたら decision と issue を使いましょう。
   </p>
   <div class="mt-6 rounded-large bg-secondary-container px-6 py-4">
@@ -125,7 +130,7 @@ const planModeComparisonRows: PlanModeComparisonRow[] = [
       </li>
     ))}
   </ul>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
     {secondaryRegisterTypes.map((item) => (
       <li class="rounded-small bg-surface-container-low p-4">
         <p class="text-label-medium text-primary">{item.type}</p>

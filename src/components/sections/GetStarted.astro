@@ -47,10 +47,9 @@ const prerequisites: Prerequisite[] = [
 ];
 
 const installCode = [
-  "mkdir landing-page-workspace",
-  "mkdir landing-page-workspace/landing-page-specdojo",
-  "git -C landing-page-workspace/landing-page-specdojo init",
+  "mkdir -p landing-page-workspace/landing-page-specdojo",
   "cd landing-page-workspace/landing-page-specdojo",
+  "git init",
   "npm init -y",
   "npm install --save-dev specdojo",
 ];

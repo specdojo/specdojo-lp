@@ -32,8 +32,8 @@ const roadmapRows: RoadmapRow[] = [
   },
   {
     name: "schedule",
-    status: "準備中",
-    available: false,
+    status: "いま使える",
+    available: true,
     steps: [
       "作る成果物を計画に並べる",
       "順に実行する",
@@ -43,8 +43,8 @@ const roadmapRows: RoadmapRow[] = [
   },
   {
     name: "routine + job",
-    status: "準備中",
-    available: false,
+    status: "いま使える",
+    available: true,
     steps: [
       "何を・いつ・誰が確かめるかを決める",
       "決まった時刻に自動で実行する",
@@ -62,7 +62,7 @@ const roadmapRows: RoadmapRow[] = [
     register は、1 件ずつの記録・判断・作業を扱う入口です。そこから、schedule
     による計画と実行、routine + job
     による繰り返しの仕事、型による成果物の品質の管理へ広げていきます。いま使える
-    register と、準備を進めている機能を、同じ 1 周の流れで示します。
+    register・schedule・routine + job を、同じ 1 周の流れで示します。
   </p>
 
   <ul class="mt-6 space-y-4 md:hidden">
@@ -153,9 +153,9 @@ const roadmapRows: RoadmapRow[] = [
     </div>
     <p class="mt-4 text-body-large text-on-surface">
       上の PDCA
-      は、仕事を回す流れです。その流れの中で成果物の品質を支えるのが、型（Kata）・技（Waza）・流（Ryu）です。いま使える
-      register
-      を入口に、この三つを組み合わせて成果物づくりを支える仕組みを準備しています。
+      は、仕事を回す流れです。その流れの中で成果物の品質を支えるのが、型（Kata）・技（Waza）・流（Ryu）です。仕事の回し方の
+      register・schedule・routine + job
+      はいま使えます。この三つを組み合わせ、型と評定で成果物を保つ仕組みは準備しています。
     </p>
 
     <ul class="mt-6 grid gap-4 md:grid-cols-3">
@@ -199,8 +199,8 @@ const roadmapRows: RoadmapRow[] = [
       Spec道 と呼び、SpecDojo はその道場です。
     </p>
     <p class="mt-4 text-body-medium text-on-primary-container">
-      いま入口として使えるのは register です。schedule・routine + job
-      と、型と評定で成果物を保つ仕組みは、上のとおり準備中です。提供の状況は更新されるため、最新の範囲はドキュメントとリリース情報で確かめてください。
+      register・schedule・routine + job
+      はいま使えます。型と評定で成果物を保つ仕組みは、上のとおり準備中です。提供の状況は更新されるため、最新の範囲はドキュメントとリリース情報で確かめてください。
     </p>
   </div>
 </section>
