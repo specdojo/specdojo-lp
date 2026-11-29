@@ -47,10 +47,9 @@ const prerequisites: Prerequisite[] = [
 ];
 
 const installCode = [
-  "mkdir landing-page-workspace",
-  "mkdir landing-page-workspace/landing-page-specdojo",
-  "git -C landing-page-workspace/landing-page-specdojo init",
+  "mkdir -p landing-page-workspace/landing-page-specdojo",
   "cd landing-page-workspace/landing-page-specdojo",
+  "git init",
   "npm init -y",
   "npm install --save-dev specdojo",
 ];
@@ -316,7 +315,15 @@ const speakerLabels = {
 ---
 
 <section id="start" class="mt-20">
-  <h2 class="text-headline-medium text-on-surface">
+  <p class="text-label-large text-primary">はじめよう</p>
+  <p class="mt-2 text-title-large text-on-surface">
+    小さな 1 件から、理解の負債を減らす第一歩を。
+  </p>
+  <p class="mt-2 text-body-large text-on-surface">
+    まずは todo を 1 つ記録します。そこから decision や issue
+    を加え、必要になったら AI による実行と確認につなぎます。
+  </p>
+  <h2 class="mt-8 text-headline-medium text-on-surface">
     5 つの手順で始めて、4 つの手順で回す
   </h2>
   <p class="mt-4 text-body-large text-on-surface">
@@ -328,7 +335,10 @@ const speakerLabels = {
     や破壊的な操作は行いません。
   </p>
 
-  <div class="mt-6 rounded-large bg-secondary-container p-6">
+  <div
+    id="prerequisites"
+    class="mt-6 scroll-mt-6 rounded-large bg-secondary-container p-6"
+  >
     <h3 class="text-title-medium text-on-secondary-container">
       始める前に用意するもの
     </h3>

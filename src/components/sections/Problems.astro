@@ -1,41 +1,107 @@
 ---
-type Problem = {
+type Symptom = {
   title: string;
   body: string;
 };
 
-const problems: Problem[] = [
+type AnswerStep = {
+  verb: string;
+  title: string;
+  body: string;
+};
+
+// 理解の負債の定義は indie の文案（2026-11-28）による。
+// 正本は prj-0001 の PJR-6V26 で specdojo-philosophy に置くため、確定したらそれに合わせる。
+const symptoms: Symptom[] = [
   {
-    title: "前提が伝わらない",
-    body: "何のために、誰のために作るのかが伝わらないまま頼むと、作り手が人でも AI でも、求めていたものとずれたものができてしまう。",
+    title: "なぜ決めたのか分からない",
+    body: "選択肢や判断の理由が、会議やチャットの中に埋もれている。",
   },
   {
-    title: "書き残す時間がない",
-    body: "人手が限られていて、仕様や決めたことを文書にする手間がとれない。作りかけのまま止まってしまう。",
+    title: "何が正しい仕様なのか分からない",
+    body: "文書、実装、運用が少しずつ食い違っている。",
   },
   {
-    title: "あの人がいないと進まない",
-    body: "決めたことも、その理由も、一人の頭やチャットの中にある。その人が抜けると、誰も続きを引き継げない。",
+    title: "誰かがいないと進まない",
+    body: "知識が一人に集まり、引き継ぎのたびに調べ直している。",
+  },
+  {
+    title: "AI がつくったものを説明できない",
+    body: "成果物は増えても、何を確かめ、何を採用したかが追えない。",
+  },
+];
+
+const answerSteps: AnswerStep[] = [
+  {
+    verb: "記して",
+    title: "判断を、未来に残す",
+    body: "気づき、問い、問題、選択肢、決定、作業を、register（登録簿）に 1 件ずつ記します。何をするかだけでなく、なぜするか、どうなれば完了かも残します。",
+  },
+  {
+    verb: "形にして",
+    title: "意図を、成果物につなぐ",
+    body: "登録した項目を、要求・要件・仕様・設計・実装などの成果物につなぎます。AI に作業を任せるときも、目的と完了条件を渡し、計画・実行・結果を追える形にします。",
+  },
+  {
+    verb: "磨き続ける",
+    title: "変化しても、理解を失わない",
+    body: "成果物を確かめ、判断と結果を記録し、改善点を次の作業につなぎます。仕様書を一度書いて終わりにせず、変化に合わせて育てます。",
   },
 ];
 ---
 
 <section id="problems" class="mt-20">
-  <h2 class="text-headline-medium text-on-surface">こんなことはありませんか</h2>
-  <ul class="mt-6 grid gap-6 md:grid-cols-3">
-    {problems.map((problem) => (
+  <h2 class="text-headline-medium text-on-surface">理解の負債とは</h2>
+  <p class="mt-4 text-body-large text-on-surface">
+    理解の負債（Comprehension
+    Debt）とは、つくったものや決めたことの背景・意図・前提を、共有・記録・更新しきれないことで、将来の理解・変更・引き継ぎに余計な労力がかかる状態です。
+  </p>
+  <ul class="mt-6 grid gap-6 md:grid-cols-2">
+    {symptoms.map((symptom) => (
       <li class="rounded-medium bg-surface-container-low p-6 shadow-elevation-1">
-        <h3 class="text-title-medium text-on-surface">{problem.title}</h3>
+        <h3 class="text-title-medium text-on-surface">{symptom.title}</h3>
         <p class="mt-2 text-body-medium text-on-surface-variant">
-          {problem.body}
+          {symptom.body}
         </p>
       </li>
     ))}
   </ul>
   <p class="mt-6 text-body-large text-on-surface">
-    SpecDojo は、決めたこととその理由を、誰でも読める Markdown
-    の台帳に残します。人と AI が同じ前提を見て進められます。
-    記録は会話で伝えるだけで記帳でき、本文は AI
-    が書き、人は確かめて承認するだけです。だから誰かが抜けても、続きから引き継げます。
+    理解の負債は、単なる文書の不足ではありません。判断の経緯と成果物のつながりが失われることが問題です。
+  </p>
+</section>
+
+<section id="speed" class="mt-20">
+  <h2 class="text-headline-medium text-on-surface">
+    速くつくるだけでは、未来に残らない
+  </h2>
+  <p class="mt-4 text-body-large text-on-surface">
+    AI
+    に頼めば、コードも文書も、以前より速く形になります。しかし、速くつくることと、理解できる状態を保つことは別です。必要なのは文書の量を増やすことではなく、何を目指し、なぜ決め、何をつくり、どう確かめたかを、後からたどれるようにすることです。
+  </p>
+  <p class="mt-4 text-body-large text-on-surface">
+    SpecDojo
+    は、会話の中で生まれた気づきや判断を記録し、成果物と実行につなぎ、変更が起きたときも更新できるようにします。
+  </p>
+</section>
+
+<section id="answer" class="mt-20">
+  <p class="text-label-large text-primary">SpecDojo の答え</p>
+  <h2 class="mt-2 text-headline-medium text-on-surface">
+    記して、形にして、磨き続ける。
+  </h2>
+  <ol class="mt-6 grid gap-6 md:grid-cols-3">
+    {answerSteps.map((step, index) => (
+      <li class="rounded-medium bg-surface-container-low p-6 shadow-elevation-1">
+        <p class="text-label-large text-primary">
+          {index + 1}. {step.verb}
+        </p>
+        <h3 class="mt-1 text-title-medium text-on-surface">{step.title}</h3>
+        <p class="mt-2 text-body-medium text-on-surface-variant">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-6 text-title-medium text-on-surface">
+    一度きりの文書化から、継続的な理解の維持へ。
   </p>
 </section>

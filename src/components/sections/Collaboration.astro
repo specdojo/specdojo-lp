@@ -1,0 +1,51 @@
+---
+type CollaborationStep = {
+  title: string;
+  body: string;
+};
+
+const steps: CollaborationStep[] = [
+  {
+    title: "人が目的を伝える",
+    body: "何を実現したいか、何に困っているかを話します。",
+  },
+  {
+    title: "AI と整理する",
+    body: "問い・判断・作業を register に残します。",
+  },
+  {
+    title: "AI が作業を進める",
+    body: "完了条件に沿って成果物を更新し、計画と結果を記録します。",
+  },
+  {
+    title: "人が確かめる",
+    body: "結果を検証し、必要なら改善点を次の登録項目にします。",
+  },
+];
+---
+
+<section id="collaboration" class="mt-20">
+  <h2 class="text-headline-medium text-on-surface">
+    人が理解し、AI が実行する
+  </h2>
+  <p class="mt-4 text-body-large text-on-surface">
+    SpecDojo では、AI
+    を単なるコード生成器ではなく、記録・実行・確認を支える協働者として使います。AI
+    に任せることと、人が理解を手放すことは同じではありません。
+  </p>
+  <ol class="mt-6 grid gap-4 sm:grid-cols-2 md:grid-cols-4">
+    {steps.map((step, index) => (
+      <li class="rounded-medium bg-surface-container-low p-5 shadow-elevation-1">
+        <p class="text-label-large text-primary">{index + 1}</p>
+        <h3 class="mt-1 text-title-medium text-on-surface">{step.title}</h3>
+        <p class="mt-2 text-body-medium text-on-surface-variant">{step.body}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="mt-6 rounded-large bg-secondary-container px-6 py-4 text-title-medium text-on-secondary-container">
+    AI がつくる。人が理解する。判断と成果を、次につなぐ。
+  </p>
+  <p class="mt-3 text-body-small text-on-surface-variant">
+    実行・検証・承認の具体的な機能と自動化の範囲は、使う版や設定によって異なります。
+  </p>
+</section>

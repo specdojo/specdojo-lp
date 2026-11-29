@@ -1,3 +1,4 @@
+export const githubUrl = "https://github.com/specdojo/specdojo";
 export const docsBase = "https://specdojo.github.io/specdojo/ja/";
 
 export const quickStartUrl = `${docsBase}specdojo/guides/quick-start-guide.html`;
