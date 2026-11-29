@@ -17,7 +17,6 @@
     "format:check": "prettier --check .",
     "lint:ts": "eslint .",
     "lint:md": "specdojo-docs-lint markdownlint '**/*.md'",
-    "lint:fm": "specdojo-docs-lint remark \"docs/**/*.md\" --quiet --frail",
     "typecheck": "astro check"
   },
   "dependencies": {
@@ -33,7 +32,6 @@
     "prettier": "^3.9.10",
     "prettier-plugin-astro": "^1.1.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "specdojo": "^0.5.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.71.1",
     "wrangler": "^4.151.0"
