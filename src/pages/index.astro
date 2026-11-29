@@ -4,13 +4,14 @@ import SiteFooter from "../components/SiteFooter.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import Closing from "../components/sections/Closing.astro";
 import Collaboration from "../components/sections/Collaboration.astro";
+import Faq from "../components/sections/Faq.astro";
 import GetStarted from "../components/sections/GetStarted.astro";
 import Hero from "../components/sections/Hero.astro";
 import NextSteps from "../components/sections/NextSteps.astro";
 import Problems from "../components/sections/Problems.astro";
 import RegisterTypes from "../components/sections/RegisterTypes.astro";
 import Roadmap from "../components/sections/Roadmap.astro";
-import ToolFit from "../components/sections/ToolFit.astro";
+import Supplement from "../components/sections/Supplement.astro";
 ---
 
 <BaseLayout
@@ -22,12 +23,13 @@ import ToolFit from "../components/sections/ToolFit.astro";
     <Hero />
     <Problems />
     <RegisterTypes />
+    <Faq />
     <Collaboration />
-    <ToolFit />
     <GetStarted />
     <NextSteps />
     <Roadmap />
     <Closing />
+    <Supplement />
   </main>
   <SiteFooter />
 </BaseLayout>

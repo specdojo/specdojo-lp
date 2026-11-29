@@ -6,16 +6,18 @@ import { quickStartUrl } from "../../lib/links";
 
 // 正式版のマスコットが完成するまで、暫定画像を表示する。
 // 見出しと問いかけは横幅いっぱいに置き、その下を本文（左）とマスコット（右）の 2 列にする。
+// 見出しは折り返すときも「、」の後だけで切れるよう、2 つの句を inline-block にする。
+// 最も狭い幅では display-small だと「人類最大の借金、」が 1 行に収まらないため、headline-medium にする。
 ---
 
 <section class="rounded-extra-large bg-primary-container p-10 shadow-elevation-1">
   <p class="text-label-large text-on-primary-container">
     はじめよう、Spec道（仕様道）
   </p>
-  <h1 class="mt-2 text-display-small text-on-primary-container md:text-display-medium">
-    人類最大の借金、
-    <br />
-    理解の負債。
+  <h1 class="mt-2 text-headline-medium text-on-primary-container sm:text-display-small md:text-display-medium">
+    <span class="inline-block">人類最大の借金、</span><span class="inline-block"
+      >理解の負債</span
+    >
   </h1>
   <p class="mt-6 text-title-large text-on-primary-container">
     AI は、つくる速度を変えた。では、私たちは理解し続けられるだろうか。

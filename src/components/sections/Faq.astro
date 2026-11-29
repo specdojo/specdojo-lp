@@ -1,0 +1,56 @@
+---
+type FaqItem = {
+  question: string;
+  answer: string;
+  href: string;
+};
+
+// 答えは補足の節（plan モードとの比較の表・ToolFit の表）と GetStarted に書いてある内容だけから作る。
+const faqItems: FaqItem[] = [
+  {
+    question: "Claude Code や Codex の plan モードと何が違うの？",
+    answer:
+      "plan モードの plan は目の前の段取りの下書きで、種別や状態の管理がなく、既定では一定期間で消えることがあります。register は恒久的な ID・9 つの種別・状態遷移を持ち、リポジトリに残る台帳で、plan モードと補い合います。",
+    href: "#plan-mode",
+  },
+  {
+    question: "GitHub Issues と何が違うの？",
+    answer:
+      "GitHub Issues はチームでの議論・通知・開発者以外からの報告に向いています。register は、そこで話した内容を完了条件つきの todo にして agent に渡すところで使い、issue の URL を個票に書いてつなぎます。",
+    href: "#github-issues",
+  },
+  {
+    question: "Spec Kit・OpenSpec・Kiro などと何が違うの？",
+    answer:
+      "これらは 1 つの機能を仕様から実装まで素早く作る道具で、SpecDojo とは併用します。SpecDojo はその上流で、SDD が入力とする要求・仕様・設計を整え、判断の記録と運用中の維持まで扱います。",
+    href: "#tool-fit",
+  },
+  {
+    question: "開発中のプロジェクトにも後から入れられる？",
+    answer:
+      "入れられます。始め方の例では、すでに開発を進めている LP のリポジトリとは別に記録用のリポジトリを作って SpecDojo を入れ、設定の repos で LP のリポジトリをつなぎます。",
+    href: "#start",
+  },
+  {
+    question: "AI エージェントがなくても使える？",
+    answer:
+      "使えます。起票や一覧づくりは CLI を直接実行して進められます。Claude Code などは、会話で進める場合と AI に実行させる場合に必要です。",
+    href: "#prerequisites",
+  },
+];
+---
+
+<section id="faq" class="mt-20">
+  <h2 class="text-headline-medium text-on-surface">よくある質問</h2>
+  <dl class="mt-6 space-y-4">
+    {faqItems.map((item) => (
+      <div class="rounded-medium bg-surface-container-low p-6 shadow-elevation-1">
+        <dt class="text-title-medium text-on-surface">{item.question}</dt>
+        <dd class="mt-2 text-body-medium text-on-surface-variant">
+          {item.answer}
+          <a href={item.href} class="ml-1 text-primary underline">詳しく</a>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</section>
