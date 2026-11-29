@@ -63,13 +63,15 @@ const toolSources: ToolSource[] = [
   { title: "Beads", href: "https://github.com/gastownhall/beads" },
   { title: "Gas Town", href: "https://github.com/gastownhall/gastown" },
 ];
+
+// 補足（Supplement.astro）の中に置く。見出しは補足の h2 の下の h3。
 ---
 
-<section id="tool-fit" class="mt-20">
+<div id="tool-fit" class="mt-12 scroll-mt-6">
   <p class="text-label-large text-primary">何に困ったら、何を使う？</p>
-  <h2 class="mt-2 text-headline-medium text-on-surface">
+  <h3 class="mt-2 text-title-large text-on-surface">
     既存の道具と、競うよりつなぐ
-  </h2>
+  </h3>
   <p class="mt-4 text-body-large text-on-surface">
     SpecDojo
     は、ほかの開発ツールを置き換えることを目指していません。いま解きたい困りごとから道具を選び、SpecDojo
@@ -134,10 +136,13 @@ const toolSources: ToolSource[] = [
     </table>
   </div>
 
-  <div class="mt-8 rounded-large bg-secondary-container p-6">
-    <h3 class="text-title-large text-on-secondary-container">
+  <div
+    id="github-issues"
+    class="mt-8 scroll-mt-6 rounded-large bg-secondary-container p-6"
+  >
+    <h4 class="text-title-large text-on-secondary-container">
       GitHub Issues と register をつなぐ
-    </h3>
+    </h4>
     <p class="mt-2 text-body-medium text-on-secondary-container">
       GitHub Issues
       はチームでの議論、通知、開発者以外からの報告に向いています。そこで話した内容を
@@ -189,4 +194,4 @@ const toolSources: ToolSource[] = [
       ))}
     </ul>
   </div>
-</section>
+</div>
