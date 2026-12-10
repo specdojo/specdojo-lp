@@ -6,6 +6,7 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 ### 変更
 
+- GitHub のリンクを分割後の `specdojo/specdojo-cli` に、製品の文書のリンクを `docs.specdojo.org` に向け直しました。
 - CSpE の表記を「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形にし、「これから」の見出しの訳を「継続的仕様工学」にそろえました。
 
 ## 2026-11-29

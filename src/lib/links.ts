@@ -1,5 +1,5 @@
-export const githubUrl = "https://github.com/specdojo/specdojo";
-export const docsBase = "https://specdojo.github.io/specdojo/ja/";
+export const githubUrl = "https://github.com/specdojo/specdojo-cli";
+export const docsBase = "https://docs.specdojo.org/ja/";
 
 export const quickStartUrl = `${docsBase}specdojo/guides/quick-start-guide.html`;
 export const registerGuideUrl = `${docsBase}specdojo/guides/register-operation-guide.html`;
