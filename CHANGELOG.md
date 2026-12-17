@@ -8,6 +8,7 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 - GitHub のリンクを分割後の `specdojo/specdojo-cli` に、製品の文書のリンクを `docs.specdojo.org` に向け直しました。
 - CSpE の表記を「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形にし、「これから」の見出しの訳を「継続的仕様工学」にそろえました。
+- 始め方を SpecDojo 0.18.0 に合わせました。Node.js の要件を 22.17 以上、Antigravity の起動を `orch:agy`（`orch:agy-neon`）、プロジェクトのリポジトリの作成を `git init -b develop` にし、provider の表に copilot を加えました。登録簿の一覧を作るコマンドは `build --only register`、実行記録の置き場は `execution/runs/register/` に直しました。
 
 ## 2026-11-29
 

@@ -37,7 +37,7 @@ type StepGroup<Step> = {
 
 const prerequisites: Prerequisite[] = [
   {
-    title: "Node.js 22.13 以上",
+    title: "Node.js 22.17 以上",
     body: "SpecDojo の CLI は npm で導入します。Git も使える状態にしておきます。",
   },
   {
@@ -49,7 +49,7 @@ const prerequisites: Prerequisite[] = [
 const installCode = [
   "mkdir -p landing-page-workspace/landing-page-specdojo",
   "cd landing-page-workspace/landing-page-specdojo",
-  "git init",
+  "git init -b develop",
   "npm init -y",
   "npm install --save-dev specdojo",
 ];
@@ -84,7 +84,7 @@ const addTodoCode = [
 const addIssueAndBuildCode = [
   "npx specdojo register add --project prj-0001 --type issue \\",
   '  --title "SNS で共有したときに表示される画像（OGP）がない" --topic missing-ogp',
-  "npx specdojo register build --project prj-0001",
+  "npx specdojo build --only register --project prj-0001",
 ];
 
 const reposConfigCode = [
@@ -283,7 +283,7 @@ const commandGroups: StepGroup<CommandStep>[] = [
       },
       {
         title: "確かめる（Check）",
-        body: "項目は確認待ち（review）になります。計画と報告は execution/exec/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。",
+        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。",
         code: checkCode,
       },
       {
@@ -305,7 +305,11 @@ const providerScripts = [
     provider: "codex",
     script: "npm run orch:sol（orch:luna も追加されます）",
   },
-  { provider: "antigravity", script: "npm run orch:flash" },
+  {
+    provider: "antigravity",
+    script: "npm run orch:agy（orch:agy-neon も追加されます）",
+  },
+  { provider: "copilot", script: "npm run orch:copilot" },
 ];
 
 const speakerLabels = {
