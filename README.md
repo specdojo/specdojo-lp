@@ -25,6 +25,12 @@ npm install
 npm run dev
 ```
 
+devcontainer の中で起動して母艦のブラウザから開くときは、`npm run dev:host` を使います。このときは同じネットワークの他の機器からも見えます。
+
+```sh
+npm run dev:host
+```
+
 変更したら、整形・lint・型検査を通します。
 
 | コマンド               | 内容                                                                          |

@@ -6,6 +6,14 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 ### 変更
 
+- GitHub のリンクを分割後の `specdojo/specdojo-cli` に、製品の文書のリンクを `docs.specdojo.org` に向け直しました。
+- CSpE の表記を「継続的仕様工学（Continuous Specification Engineering; CSpE）」の形にし、「これから」の見出しの訳を「継続的仕様工学」にそろえました。
+- 始め方を SpecDojo 0.18.0 に合わせました。Node.js の要件を 22.17 以上、Antigravity の起動を `orch:agy`（`orch:agy-neon`）、プロジェクトのリポジトリの作成を `git init -b develop` にし、provider の表に copilot を加えました。登録簿の一覧を作るコマンドは `build --only register`、実行記録の置き場は `execution/runs/register/` に直しました。
+
+## 2026-11-29
+
+### 変更
+
 - 日本語のページを、理解の負債を中心の課題とするメッセージに組み直しました。ヒーローの見出しを「人類最大の借金、理解の負債」（句点なし）にし、「記して、形にして、磨き続ける。」はブランドの署名として残しました。「人類最大の借金」が比喩であることの注記をヒーローに置きました。
 - 「理解の負債とは」「速くつくるだけでは、未来に残らない」「SpecDojo の答え」「人が理解し、AI が実行する」「未来の誰かが、理解できるように」の節を加え、register・道具の比較・始め方の節に導入の文を足しました。
 - SpecDojo を Continuous Specification Engineering（CSpE）の道場と位置づけ、ヒーローと「これから」に名称と定義を載せました。ページの title と description も合わせて改め、道具の比較の SDD の行は上流にあたり併用する関係にそろえました。
