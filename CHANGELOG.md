@@ -4,6 +4,8 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 ## Unreleased
 
+## 2026-12-18
+
 ### 変更
 
 - GitHub のリンクを分割後の `specdojo/specdojo-cli` に、製品の文書のリンクを `docs.specdojo.org` に向け直しました。
