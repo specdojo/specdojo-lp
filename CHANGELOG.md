@@ -4,6 +4,12 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 ## Unreleased
 
+### 変更
+
+- 始め方と機能の案内を SpecDojo 0.19.0 に合わせました。対話式 `init` は provider とニックネームの 2 問だけで、プロジェクトは起動後の会話の `config init` で作る手順にし、コマンドだけの手順は `init --yes --project --name --provider --exec` で起票と `exec run` の前に設定を作る順にしました。
+- Quick Start ガイドの紹介を「todo を 1 件起票し、agent に 1 件流す」に、note の説明を「open のまま追記し、結論を書いて閉じられる」に改めました。
+- 型（kata）の参照・作成、grade による評定、`approach` による実行を「いま使える」と案内し、型の拡充をこれからのこととして分けました。
+
 ## 2026-12-18
 
 ### 変更
