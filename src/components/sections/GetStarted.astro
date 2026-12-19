@@ -219,6 +219,18 @@ const conversationGroups: StepGroup<ConversationStep>[] = [
         dialog: [
           {
             speaker: "you",
+            text: "AI に実行させる設定を足して。",
+          },
+          {
+            speaker: "orchestrator",
+            text: `AI の実行設定を足します。
+・中身: npx specdojo init --exec --provider claude --project prj-0001 を実行し、agent の名簿（.specdojo/agent-members.yaml）と .specdojo/exec-defaults.yaml を足します。
+・影響: 既にあるプロジェクトと登録簿は残し、設定ファイルを追加するだけです。足した設定は commit します。
+よろしいですか？`,
+          },
+          { speaker: "you", text: "お願いします。" },
+          {
+            speaker: "you",
             text: "FAQ の完了条件は、料金・導入期間・サポートなど問い合わせの多い 5 つの質問に答えていること、ページ上部のメニューから FAQ へ移動できること、npm run build が通ること。書けたら AI に実行させて。",
           },
           {
