@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Hero from "../../components/sections/Hero.astro";
+import Problems from "../../components/sections/Problems.astro";
+import { getDictionary } from "../../i18n";
+
+// 英訳の済んだ節だけを置く。残りの節は、訳してから日本語のページと同じ順に足す。
+const lang = "en";
+const { meta } = getDictionary(lang);
+---
+
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <SiteHeader lang={lang} />
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <Hero lang={lang} />
+    <Problems lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>

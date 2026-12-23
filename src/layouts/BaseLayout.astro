@@ -1,22 +1,33 @@
 ---
 import "../styles/global.css";
+import { homePaths, locales, type Locale } from "../i18n";
 
 interface Props {
+  lang: Locale;
   title: string;
   description: string;
 }
 
-const { title, description } = Astro.props;
+const { lang, title, description } = Astro.props;
+
+// hreflang のリンクは絶対 URL で書く必要があるため、astro.config.mjs の site を基準にする。
+const alternates = locales.map((locale) => ({
+  locale,
+  href: new URL(homePaths[locale], Astro.site).href,
+}));
 ---
 
 <!doctype html>
-<html lang="ja">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {alternates.map(({ locale, href }) => (
+      <link rel="alternate" hreflang={locale} href={href} />
+    ))}
   </head>
   <body class="min-h-screen">
     <slot />
