@@ -2,6 +2,13 @@ import type { Locale } from "../i18n";
 
 const docsSite = "https://docs.specdojo.org/";
 const quickStartPath = "specdojo/guides/quick-start-guide.html";
+const registerGuidePath = "specdojo/guides/register-operation-guide.html";
+const commandReferencePath = "specdojo/references/command-reference.html";
+const overviewGuidePath = "specdojo/guides/specdojo-overview-guide.html";
+const directoryLayoutPath =
+  "specdojo/references/directory-layout-reference.html";
+const orchestratorGuidePath =
+  "specdojo/guides/orchestrator-operation-guide.html";
 
 /** 表示する言語の文書サイトのトップページの URL を返す。 */
 export function getDocsBase(lang: Locale): string {
@@ -13,14 +20,29 @@ export function getQuickStartUrl(lang: Locale): string {
   return `${getDocsBase(lang)}${quickStartPath}`;
 }
 
+/** 表示する言語の登録簿運用ガイドの URL を返す。 */
+export function getRegisterGuideUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${registerGuidePath}`;
+}
+
+/** 表示する言語の CLI コマンドリファレンスの URL を返す。 */
+export function getCommandReferenceUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${commandReferencePath}`;
+}
+
+/** 表示する言語の全体概要ガイドの URL を返す。 */
+export function getOverviewGuideUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${overviewGuidePath}`;
+}
+
+/** 表示する言語のディレクトリレイアウトリファレンスの URL を返す。 */
+export function getDirectoryLayoutUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${directoryLayoutPath}`;
+}
+
+/** 表示する言語のオーケストレーター運用ガイドの URL を返す。 */
+export function getOrchestratorGuideUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${orchestratorGuidePath}`;
+}
+
 export const githubUrl = "https://github.com/specdojo/specdojo-cli";
-
-// 以下は日本語の文書の URL。言語を受け取らない部品が使う。
-export const docsBase = getDocsBase("ja");
-
-export const quickStartUrl = getQuickStartUrl("ja");
-export const registerGuideUrl = `${docsBase}specdojo/guides/register-operation-guide.html`;
-export const commandReferenceUrl = `${docsBase}specdojo/references/command-reference.html`;
-export const overviewGuideUrl = `${docsBase}specdojo/guides/specdojo-overview-guide.html`;
-export const directoryLayoutUrl = `${docsBase}specdojo/references/directory-layout-reference.html`;
-export const orchestratorGuideUrl = `${docsBase}specdojo/guides/orchestrator-operation-guide.html`;

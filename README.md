@@ -67,6 +67,8 @@ npm run preview
 | `src/styles/global.css`                       | Tailwind CSS の読み込みと Material 3 のテーマ定義               |
 | `src/layouts/BaseLayout.astro`                | 全ページ共通の HTML の骨組み                                    |
 | `src/pages/index.astro`                       | ヘッダー、10 の節のコンポーネント、フッターを並べるトップページ |
+| `src/pages/en/index.astro`                    | 英語のトップページ。日本語のページと同じ節を同じ順に並べる      |
+| `src/i18n/`                                   | 日本語と英語の文言の辞書と、その型                              |
 | `src/components/SiteHeader.astro`             | サイトのヘッダー                                                |
 | `src/components/SiteFooter.astro`             | サイトのフッター                                                |
 | `src/components/Tabs.astro`                   | 始め方のタブと、切り替え用のインラインスクリプト                |
