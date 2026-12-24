@@ -1,107 +1,90 @@
 ---
-import Tabs from "../Tabs.astro";
+import { getDictionary, type Locale } from "../../i18n";
 import {
-  commandReferenceUrl,
-  directoryLayoutUrl,
-  orchestratorGuideUrl,
+  getCommandReferenceUrl,
+  getDirectoryLayoutUrl,
+  getOrchestratorGuideUrl,
 } from "../../lib/links";
+import Tabs from "../Tabs.astro";
 
-type Prerequisite = {
-  title: string;
-  body: string;
-};
+interface Props {
+  lang: Locale;
+}
 
+// 会話の発言は、話者をキーにして持つ。
 type DialogLine = {
-  speaker: "you" | "orchestrator";
-  text: string;
+  readonly you?: string;
+  readonly orchestrator?: string;
 };
 
-type ConversationStep = {
+type Step = {
   title: string;
   body: string;
   code?: string[];
-  dialog?: DialogLine[];
+  dialog?: readonly DialogLine[];
   providers?: boolean;
 };
 
-type CommandStep = {
-  title: string;
-  body: string;
-  code?: string[];
-};
-
-type StepGroup<Step> = {
+type StepGroup = {
   title: string;
   steps: Step[];
 };
 
-const prerequisites: Prerequisite[] = [
-  {
-    title: "Node.js 22.17 以上",
-    body: "SpecDojo の CLI は npm で導入します。Git も使える状態にしておきます。",
-  },
-  {
-    title: "Claude Code の導入とログイン",
-    body: "会話で進める場合と、AI に実行させる場合に必要です。npm run orch:opus は specdojo orchestrator launch --provider claude を経由して claude を起動します。ほかの provider を選ぶ場合は、その CLI を用意します。",
-  },
+const { lang } = Astro.props;
+const { getStarted } = getDictionary(lang);
+const {
+  prerequisites,
+  layout,
+  speakers,
+  examples,
+  providers,
+  install,
+  conversation,
+  command,
+} = getStarted;
+
+const layoutTree = [
+  "landing-page-workspace/",
+  `├── landing-page/                     # ${layout.productComment}`,
+  `├── landing-page-specdojo/            # ${layout.recordsComment}`,
+  `└── landing-page-specdojo-worktrees/  # ${layout.worktreesComment}`,
 ];
 
-const installCode = [
-  "mkdir -p landing-page-workspace/landing-page-specdojo",
-  "cd landing-page-workspace/landing-page-specdojo",
-  "git init -b develop",
-  "npm init -y",
-  "npm install --save-dev specdojo",
-];
-
-const installStep = {
-  title: "SpecDojo を導入する",
-  body: "ここでは、すでに開発を進めているランディングページ（LP）のリポジトリ landing-page に、SpecDojo を後から加える例で進めます。landing-page は npm で開発していて、npm run dev で表示を確かめ、npm run build でビルドできるものとします。landing-page とは別に、記録を置くプロジェクト用のリポジトリを作り、SpecDojo を開発用の依存として入れます。",
-  code: installCode,
+const installStep: Step = {
+  ...install,
+  code: [
+    "mkdir -p landing-page-workspace/landing-page-specdojo",
+    "cd landing-page-workspace/landing-page-specdojo",
+    "git init -b develop",
+    "npm init -y",
+    "npm install --save-dev specdojo",
+  ],
 };
 
 const docsLintCode = [
   "",
-  "# 任意: SpecDojo 文書向けの検査を追加する場合",
+  `# ${examples.docsLintComment}`,
   "npm install --save-dev @specdojo/docs-lint",
   "npx specdojo-docs-lint yaml-schema --modeline",
   "",
-  "# 任意: 文書サイトを作る場合",
+  `# ${examples.docsSiteComment}`,
   "npm install --save-dev @specdojo/docs-site",
   "npx specdojo-docs-site build .",
 ];
 
-const docsLintNote =
-  "登録簿と AI の実行だけなら docs-lint・docs-site は不要です。文書検査や文書サイトが必要な場合だけ、下の任意コマンドで追加します。検査設定の詳細はドキュメント編集ガイドを参照してください。";
-
-const initStep = {
-  title: "初期設定する",
-  body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）・Dev Container・Git hook は、必要になったときに足せます。${docsLintNote}`,
-  code: ["npx specdojo init", ...docsLintCode],
-};
-
-const commandInitStep = {
-  title: "初期設定する",
-  body: `コマンドだけで進める場合は、--yes を付けて質問を省き、プロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を先に作ります。これで、起票と exec run の前に必要な設定がそろいます。${docsLintNote}`,
-  code: [
-    'npx specdojo init --yes --project prj-0001 --name "LP サイト改善プロジェクト" --provider claude --exec',
-    ...docsLintCode,
-  ],
-};
-
 const addTodoCode = [
   "npx specdojo register add --project prj-0001 --type todo \\",
-  '  --title "LP によくある質問（FAQ）の節を加える" --topic faq-section',
+  `  --title "${examples.faqTitle}" --topic faq-section`,
 ];
 
 const addIssueAndBuildCode = [
   "npx specdojo register add --project prj-0001 --type issue \\",
-  '  --title "SNS で共有したときに表示される画像（OGP）がない" --topic missing-ogp',
+  `  --title "${examples.ogpTitle}" --topic missing-ogp`,
   "npx specdojo build --only register --project prj-0001",
 ];
 
 const reposConfigCode = [
-  "# .specdojo/specdojo.config.json の projects.prj-0001 に追加する",
+  `# ${examples.reposComment}`,
   '"repos": [',
   '  { "name": "landing-page", "path": "../landing-page", "integration_branch": "main" }',
   "]",
@@ -121,261 +104,85 @@ const checkCode = ["npm --prefix ../landing-page run dev"];
 
 const improveCode = [
   "npx specdojo register add --project prj-0001 --type todo \\",
-  '  --title "FAQ の回答をスマートフォンで読みやすくする" --topic mobile-faq \\',
+  `  --title "${examples.mobileFaqTitle}" --topic mobile-faq \\`,
   "  --depends-on PJR-XXXX --commit",
   "npx specdojo register close --project prj-0001 --id PJR-XXXX \\",
-  '  --conclusion "FAQ の節を加え、問い合わせの多い 5 つの質問に答えた" --commit',
+  `  --conclusion "${examples.faqConclusion}" --commit`,
 ];
 
-// 「始める」の会話例は specdojo の README「会話で操作する」に合わせる。
-const conversationGroups: StepGroup<ConversationStep>[] = [
+const conversationGroups: StepGroup[] = [
   {
-    title: "5 つの手順で始める",
+    title: getStarted.startGroup,
     steps: [
       installStep,
-      initStep,
+      { ...conversation.init, code: ["npx specdojo init", ...docsLintCode] },
       {
-        title: "オーケストレーターを起動する",
-        body: "SpecDojo には、会話を CLI の操作に置き換えてくれる対話型オーケストレーターが入っています。初期設定で追加された script で起動し、起動後の会話でプロジェクトを作ります。ほかの provider を選んだ場合は、次の script で起動します。",
+        ...conversation.launch,
         code: ["npm run orch:opus"],
         providers: true,
-        dialog: [
-          {
-            speaker: "you",
-            text: "このリポジトリで、LP サイト改善プロジェクトを始めたい。プロジェクトを作って。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `プロジェクトを作ります。
-・中身: config init --project prj-0001 --name "LP サイト改善プロジェクト" を実行し、プロジェクトの設定・登録簿・人の名簿を作ります。
-・影響: 設定ファイルと登録簿のファイルを新しく作ります。この時点では commit しません。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-        ],
       },
-      {
-        title: "LP に加えたいことを起票する（Plan）",
-        body: "やりたいことを、そのまま伝えます。オーケストレーターがコマンドに置き換え、実行する前に内容を見せて確認を求めます。",
-        dialog: [
-          {
-            speaker: "you",
-            text: "問い合わせで同じ質問が続いている。LP によくある質問の節を加えたいので、todo として起票して。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `todo を 1 件起票します。
-・中身: 種類は todo、タイトルは「LP によくある質問（FAQ）の節を加える」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成します。この時点では commit しません。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-        ],
-      },
-      {
-        title: "気づいたことも記して、一覧を作る",
-        body: "作業だけでなく、気づいた問題（issue）や決めたいこと（decision）も、思いついたときに起票できます。起票した項目は個票（Markdown）として保存され、一覧にまとまります。「今の状況は？」と聞けば、状況の確認もできます。",
-        dialog: [
-          {
-            speaker: "you",
-            text: "そういえば、SNS で共有したときの画像もない。issue として記録して、一覧を作って。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `issue を 1 件起票し、登録簿の一覧を作ります。
-・中身: 種類は issue、タイトルは「SNS で共有したときに表示される画像（OGP）がない」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成し、一覧とログを更新します。この時点では commit しません。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-        ],
-      },
+      conversation.fileTodo,
+      conversation.fileIssue,
     ],
   },
   {
-    title: "4 つの手順で回す",
+    title: getStarted.runGroup,
     steps: [
-      {
-        title: "LP のリポジトリをつなぐ",
-        body: "開発中の LP（landing-page）を、設定の repos に宣言します。宣言したリポジトリだけを、AI が読み書きできます。追加したらオーケストレーターを起動し直します。AI の作業は commit 済みの内容から作る作業領域で行うため、ここまでの設定と個票は commit しておきます。",
-        dialog: [
-          {
-            speaker: "you",
-            text: "LP のリポジトリ ../landing-page を、このプロジェクトにつないで。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `LP のリポジトリをプロジェクトにつなぎます。
-・中身: specdojo.config.json の repos に、名前 landing-page、パス ../landing-page、統合先 main として追加します。
-・影響: プロジェクトの設定ファイルを更新し、ここまでの設定と個票をプロジェクトのリポジトリへ commit します。LP のリポジトリ自体は変更しません。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-        ],
-      },
-      {
-        title: "完了条件を書いて、AI に実行させる（Do）",
-        body: "完了条件が、そのまま AI への指示になります。作業はタスクごとの作業領域（git worktree）で行うので、失敗しても手元の LP は汚れません。実装した AI とは別の AI が検証の結果から報告をまとめます。成功すると、landing-page には FAQ の変更が、プロジェクトのリポジトリには計画・報告・状態の記録が、それぞれ commit されて統合されます。",
-        dialog: [
-          {
-            speaker: "you",
-            text: "AI に実行させる設定を足して。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `AI の実行設定を足します。
-・中身: npx specdojo init --exec --provider claude --project prj-0001 を実行し、agent の名簿（.specdojo/agent-members.yaml）と .specdojo/exec-defaults.yaml を足します。
-・影響: 既にあるプロジェクトと登録簿は残し、設定ファイルを追加するだけです。足した設定は commit します。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-          {
-            speaker: "you",
-            text: "FAQ の完了条件は、料金・導入期間・サポートなど問い合わせの多い 5 つの質問に答えていること、ページ上部のメニューから FAQ へ移動できること、npm run build が通ること。書けたら AI に実行させて。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `FAQ の todo に完了条件を書き、AI に実行させます。
-・中身: 5 つの質問への回答、メニューから FAQ への移動、npm run build の成功を完了条件にし、PJR-XXXX を claude-executor と claude-reporter で実行します。
-・影響: プロジェクトの個票と実行記録、landing-page の成果物を更新して、それぞれの統合先へ commit します。成功すると項目は確認待ち（review）になります。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-          {
-            speaker: "orchestrator",
-            text: "成功しました。landing-page とプロジェクトのリポジトリの両方に、exec(register PJR-XXXX) の commit が入っています。項目は確認待ち（review）です。",
-          },
-        ],
-      },
-      {
-        title: "確かめる（Check）",
-        body: "AI がまとめた報告で完了条件ごとの検証結果を読み、landing-page を手元で動かして FAQ の表示を確かめます。",
-        dialog: [
-          { speaker: "you", text: "報告を見せて。" },
-          {
-            speaker: "orchestrator",
-            text: "完了条件ごとの結果です。5 つの質問への回答、メニューからの移動、npm run build のいずれも満たしています。表示は npm --prefix ../landing-page run dev で確かめられます。",
-          },
-        ],
-      },
-      {
-        title: "完了として残し、次の改善を記す（Action）",
-        body: "確かめて気づいた改善点を次の項目として起票し、FAQ の項目は完了にします。どちらもプロジェクトのリポジトリに commit されます。起票から実行、確認、完了までの経過は、決めた理由と一緒に同じ台帳に残り、次の周回は手順 2 から回せます。始める手順で記録した OGP 画像の issue も、同じ流れで取りかかれます。",
-        dialog: [
-          {
-            speaker: "you",
-            text: "FAQ は条件どおり。ただ、スマートフォンだと回答が長くて読みにくい。改善を todo として起票して、FAQ のほうは完了にして。",
-          },
-          {
-            speaker: "orchestrator",
-            text: `改善の todo を 1 件起票し、FAQ の項目を完了にします。
-・中身: 「FAQ の回答をスマートフォンで読みやすくする」を todo として起票し、depends_on で元の FAQ の項目を先行に指定します。FAQ の項目には「FAQ の節を加え、問い合わせの多い 5 つの質問に答えた」と結論を記録します。
-・影響: プロジェクトの登録簿の個票・イベント・一覧・ログを更新し、develop へ 2 件 commit します。LP のリポジトリは変更しません。
-よろしいですか？`,
-          },
-          { speaker: "you", text: "お願いします。" },
-        ],
-      },
+      conversation.connectRepo,
+      conversation.execute,
+      conversation.check,
+      conversation.improve,
     ],
   },
 ];
 
-const commandGroups: StepGroup<CommandStep>[] = [
+const commandGroups: StepGroup[] = [
   {
-    title: "5 つの手順で始める",
+    title: getStarted.startGroup,
     steps: [
       installStep,
-      commandInitStep,
       {
-        title: "オーケストレーターを起動する",
-        body: "コマンドで進める場合は不要です（会話で進める場合だけの手順です）。",
+        ...command.init,
+        code: [
+          `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec`,
+          ...docsLintCode,
+        ],
       },
-      {
-        title: "LP に加えたいことを起票する（Plan）",
-        body: "FAQ の節を加える作業を todo として起票します。表示された PJR-XXXX の個票（Markdown）を開き、背景を書き足します。",
-        code: addTodoCode,
-      },
-      {
-        title: "気づいたことも記して、一覧を作る",
-        body: "気づいた問題を issue として起票し、個票から一覧とログを作り直します。controls/project-register/generated/pjr-index.md を開くと、起票した項目が並んでいます。",
-        code: addIssueAndBuildCode,
-      },
+      command.launch,
+      { ...command.fileTodo, code: addTodoCode },
+      { ...command.fileIssue, code: addIssueAndBuildCode },
     ],
   },
   {
-    title: "4 つの手順で回す",
+    title: getStarted.runGroup,
     steps: [
       {
-        title: "LP のリポジトリをつなぐ",
-        body: "設定の repos に開発中の LP（landing-page）を宣言します。AI の作業は commit 済みの内容から作る作業領域で行うため、ここまでの設定と個票を commit します。",
+        ...command.connectRepo,
         code: [
           ...reposConfigCode,
           "",
           "git add -A",
-          'git commit -m "chore: SpecDojo を導入する"',
+          `git commit -m "${examples.commitMessage}"`,
         ],
       },
-      {
-        title: "完了条件を書いて、AI に実行させる（Do）",
-        body: "FAQ の todo の個票に、答える質問の数、メニューからの移動、npm run build が通ることを完了条件として書き、commit してから実行します。executor が landing-page で作業し、reporter が報告をまとめ、成功したものだけが統合されます。landing-page とプロジェクトのリポジトリの両方に、exec(register PJR-XXXX) の commit が入ります。",
-        code: [...execCode, "", ...execLogCode],
-      },
-      {
-        title: "確かめる（Check）",
-        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。",
-        code: checkCode,
-      },
-      {
-        title: "完了として残し、次の改善を記す（Action）",
-        body: "気づいた改善点を todo として起票し、--depends-on で元の FAQ の項目を先行に指定します。FAQ の項目は結論を書いて完了にし、done になってから改善 todo を実行できます。--commit を付けると、プロジェクトのリポジトリにそれぞれ commit されます。PJR-XXXX は元の FAQ の項目の ID に置き換えます。",
-        code: improveCode,
-      },
+      { ...command.execute, code: [...execCode, "", ...execLogCode] },
+      { ...command.check, code: checkCode },
+      { ...command.improve, code: improveCode },
     ],
   },
 ];
-
-const providerScripts = [
-  {
-    provider: "claude（Claude Code）",
-    script: "npm run orch:opus（orch:sonnet も追加されます）",
-  },
-  { provider: "opencode", script: "npm run orch:opencode" },
-  {
-    provider: "codex",
-    script: "npm run orch:sol（orch:luna も追加されます）",
-  },
-  {
-    provider: "antigravity",
-    script: "npm run orch:agy（orch:agy-neon も追加されます）",
-  },
-  { provider: "copilot", script: "npm run orch:copilot" },
-];
-
-const speakerLabels = {
-  you: "あなた",
-  orchestrator: "オーケストレーター",
-} as const;
 ---
 
 <section id="start" class="mt-20">
-  <p class="text-label-large text-primary">はじめよう</p>
-  <p class="mt-2 text-title-large text-on-surface">
-    小さな 1 件から、理解の負債を減らす第一歩を。
-  </p>
-  <p class="mt-2 text-body-large text-on-surface">
-    まずは todo を 1 つ記録します。そこから decision や issue
-    を加え、必要になったら AI による実行と確認につなぎます。
-  </p>
+  <p class="text-label-large text-primary">{getStarted.eyebrow}</p>
+  <p class="mt-2 text-title-large text-on-surface">{getStarted.lead}</p>
+  <p class="mt-2 text-body-large text-on-surface">{getStarted.firstItem}</p>
   <h2 class="mt-8 text-headline-medium text-on-surface">
-    5 つの手順で始めて、4 つの手順で回す
+    {getStarted.heading}
   </h2>
-  <p class="mt-4 text-body-large text-on-surface">
-    導入したら、あとはやりたいことを会話で伝えるだけです。開発中のランディングページ（LP）を例に、加えたいことを起票し、AI
-    に実行させ、確かめて次の改善を記すまでを、上から順に試します。
-  </p>
+  <p class="mt-4 text-body-large text-on-surface">{getStarted.introduction}</p>
   <p class="mt-2 text-body-medium text-on-surface-variant">
-    オーケストレーターは、状態を変える操作を承認を得てから実行し、git push
-    や破壊的な操作は行いません。
+    {getStarted.approvalNote}
   </p>
 
   <div
@@ -383,10 +190,10 @@ const speakerLabels = {
     class="mt-6 scroll-mt-6 rounded-large bg-secondary-container p-6"
   >
     <h3 class="text-title-medium text-on-secondary-container">
-      始める前に用意するもの
+      {prerequisites.heading}
     </h3>
     <ul class="mt-3 space-y-3">
-      {prerequisites.map((item) => (
+      {prerequisites.items.map((item) => (
         <li>
           <p class="text-label-large text-on-secondary-container">
             {item.title}
@@ -401,29 +208,27 @@ const speakerLabels = {
 
   <figure class="mt-6 rounded-large bg-surface-container-low p-6 shadow-elevation-1">
     <figcaption class="text-title-medium text-on-surface">
-      SpecDojo を別リポジトリで使うときの構成
+      {layout.caption}
     </figcaption>
-    <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{`landing-page-workspace/
-├── landing-page/                     # 開発中の LP（プロダクト）
-├── landing-page-specdojo/            # SpecDojo の記録
-└── landing-page-specdojo-worktrees/  # exec の作業領域`}</code></pre>
+    <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{layoutTree.join("\n")}</code></pre>
     <ul class="mt-4 list-disc space-y-2 pl-5 text-body-medium text-on-surface-variant">
       <li>
-        register だけなら、まずは <code>landing-page-specdojo/</code>{" "}
-        だけで始められます。
+        {layout.registerOnlyBefore}
+        <code>landing-page-specdojo/</code>
+        {layout.registerOnlyAfter}
       </li>
-      <li>worktree は、exec でタスクごとの作業を隔離するときに作られます。</li>
+      <li>{layout.worktrees}</li>
       <li>
-        配置の考え方と詳しい構成は
-        <a href={directoryLayoutUrl} class="text-primary underline">
-          ディレクトリレイアウトリファレンス
+        {layout.referenceBefore}
+        <a href={getDirectoryLayoutUrl(lang)} class="text-primary underline">
+          {layout.referenceLink}
         </a>
-        を参照してください。
+        {layout.referenceAfter}
       </li>
     </ul>
   </figure>
 
-  <Tabs>
+  <Tabs lang={lang}>
     <Fragment slot="conversation">
       {conversationGroups.map((group, groupIndex) => (
         <div
@@ -454,18 +259,18 @@ const speakerLabels = {
                           scope="col"
                           class="py-2 pr-4 text-label-large text-on-surface"
                         >
-                          provider
+                          {providers.providerHeader}
                         </th>
                         <th
                           scope="col"
                           class="py-2 text-label-large text-on-surface"
                         >
-                          起動
+                          {providers.launchHeader}
                         </th>
                       </tr>
                     </thead>
                     <tbody>
-                      {providerScripts.map((row) => (
+                      {providers.rows.map((row) => (
                         <tr class="border-b border-outline-variant">
                           <td class="py-2 pr-4">{row.provider}</td>
                           <td class="py-2">
@@ -481,16 +286,18 @@ const speakerLabels = {
                     {step.dialog.map((line) => (
                       <li
                         class={
-                          line.speaker === "you"
+                          line.you !== undefined
                             ? "ml-auto max-w-[85%] rounded-large bg-primary-container p-4 text-on-primary-container"
                             : "mr-auto max-w-[85%] rounded-large bg-surface-container-highest p-4 text-on-surface"
                         }
                       >
                         <p class="text-label-medium">
-                          {speakerLabels[line.speaker]}
+                          {line.you !== undefined
+                            ? speakers.you
+                            : speakers.orchestrator}
                         </p>
                         <p class="mt-1 whitespace-pre-line text-body-medium">
-                          {line.text}
+                          {line.you ?? line.orchestrator}
                         </p>
                       </li>
                     ))}
@@ -502,11 +309,11 @@ const speakerLabels = {
         </div>
       ))}
       <p class="mt-6 text-body-medium text-on-surface-variant">
-        詳しい進め方は
-        <a href={orchestratorGuideUrl} class="text-primary underline">
-          オーケストレーター運用ガイド
+        {conversation.guideBefore}
+        <a href={getOrchestratorGuideUrl(lang)} class="text-primary underline">
+          {conversation.guideLink}
         </a>
-        を参照してください。
+        {conversation.guideAfter}
       </p>
     </Fragment>
 
@@ -535,12 +342,11 @@ const speakerLabels = {
         </div>
       ))}
       <p class="mt-6 text-body-medium text-on-surface-variant">
-        オーケストレーターを使わずに、CLI
-        を直接実行することもできます。各コマンドの詳しいオプションは
-        <a href={commandReferenceUrl} class="text-primary underline">
-          CLI コマンドリファレンス
+        {command.referenceBefore}
+        <a href={getCommandReferenceUrl(lang)} class="text-primary underline">
+          {command.referenceLink}
         </a>
-        を参照してください。
+        {command.referenceAfter}
       </p>
     </Fragment>
   </Tabs>
