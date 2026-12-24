@@ -76,7 +76,7 @@ const docsLintNote =
 
 const initStep = {
   title: "初期設定する",
-  body: `対話式の init は、provider（使う AI）とニックネームの 2 問だけを聞きます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）・Dev Container・Git hook は、必要になったときに足せます。${docsLintNote}`,
+  body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）・Dev Container・Git hook は、必要になったときに足せます。${docsLintNote}`,
   code: ["npx specdojo init", ...docsLintCode],
 };
 

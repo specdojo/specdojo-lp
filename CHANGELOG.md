@@ -6,6 +6,8 @@ specdojo-lp 独自の変更要点を、確認できる直近の変更から記�
 
 ### 変更
 
+- 対話式 `init` の説明を SpecDojo 0.20.0 の言語・provider・ニックネームの 3 問に合わせました。
+
 - 始め方と機能の案内を SpecDojo 0.19.0 に合わせました。対話式 `init` は provider とニックネームの 2 問だけで、プロジェクトは起動後の会話の `config init` で作る手順にし、コマンドだけの手順は `init --yes --project --name --provider --exec` で起票と `exec run` の前に設定を作る順にしました。
 - 会話の手順で、AI に実行させる前にオーケストレーターが `init --exec --provider claude --project prj-0001` で agent の名簿と `exec-defaults.yaml` を足す場面を加えました。
 - Quick Start ガイドの紹介を「todo を 1 件起票し、agent に 1 件流す」に、note の説明を「open のまま追記し、結論を書いて閉じられる」に改めました。
