@@ -10,7 +10,7 @@ export const en: Dictionary = {
     title:
       "SpecDojo — Humanity's greatest debt: comprehension debt. Record, give it form, and keep sharpening it.",
     description:
-      "SpecDojo is a dojo for Continuous Specification Engineering (CSpE). By recording decisions and their reasons, giving them form as deliverables for needs, specifications, and designs, and continuing to sharpen them as things change, it supports development that does not increase comprehension debt.",
+      "SpecDojo is a dojo for Continuous Specification Engineering (CSpE). By recording decisions and their reasons, giving them form as deliverables for needs, specifications, and designs, and continuing to sharpen them in step with changes, it supports development that does not increase comprehension debt.",
   },
   header: {
     docs: "Docs",
@@ -35,7 +35,7 @@ export const en: Dictionary = {
     runAction: "Run the cycle in 4 steps",
     quickStartAction: "Read the Quick Start",
     metaphorNote:
-      "“Humanity's greatest debt” is a metaphor to convey the size of the problem. It is not a claim based on an empirical comparison of the amounts of debts or the like.",
+      "“Humanity's greatest debt” is a metaphor to convey the size of the problem. It is not a claim based on an empirical comparison of debt amounts or the like.",
     mascotAlt:
       "Three panels of an otter in a dojo uniform writing with a brush, carving out a SPEC board, and polishing it",
   },
@@ -51,7 +51,7 @@ export const en: Dictionary = {
         },
         {
           title: "You can't tell which specification is correct",
-          body: "Documents, implementation, and operations are gradually drifting apart.",
+          body: "Documents, implementation, and operations are slightly out of sync with one another.",
         },
         {
           title: "Work doesn't move forward without a certain person",
@@ -88,7 +88,7 @@ export const en: Dictionary = {
         {
           verb: "Keep sharpening",
           title: "Don't lose understanding, even as things change",
-          body: "Check deliverables, record decisions and results, and connect improvements to the next work. Don't stop at writing a specification once; grow it as things change.",
+          body: "Check deliverables, record decisions and results, and connect improvements to the next piece of work. Don't stop at writing a specification once; grow it as things change.",
         },
       ],
       closing:
@@ -97,7 +97,7 @@ export const en: Dictionary = {
   },
   registerTypes: {
     eyebrow: "How to think about the register",
-    heading: "You can start from a small record",
+    heading: "You can start with a small record",
     lead: "You don't need to write a large set of specifications from the beginning. Start by recording the one item in front of you.",
     introduction:
       "The register is a ledger that collects records by filing what happens in the project, one item at a time. There are 9 types. Start with todo, and once you are used to it, use decision and issue.",
@@ -126,7 +126,7 @@ export const en: Dictionary = {
       },
       risk: {
         title: "Future uncertainty",
-        body: "Track concerns that have not occurred yet until they disappear or have been dealt with.",
+        body: "Track concerns that have not materialized yet until they disappear or have been dealt with.",
       },
       "change-request": {
         title: "Requests to change the agreed scope",
@@ -143,7 +143,7 @@ export const en: Dictionary = {
     },
     ticketNotes: [
       "Filing creates a register ticket (Markdown) for each item. The register ticket is the authoritative record.",
-      "The list is generated from the register tickets. Connect todos that have an order with depends_on (--depends-on in the CLI), and the later items are kept from being executed until the preceding items are done / decided.",
+      "The list is generated from the register tickets. Connect todos that have to go in order with depends_on (--depends-on in the CLI), and execution of the later items is held until the preceding items are done / decided.",
       "Register tickets are plain Markdown, so you can read them without SpecDojo and trace their history with Git.",
     ],
     closing: "Conversations move on. Decisions can stay.",
@@ -156,7 +156,7 @@ export const en: Dictionary = {
       planMode: {
         question: "How is it different from plan mode in Claude Code or Codex?",
         answer:
-          "A plan in plan mode is a draft of the steps at hand; it has no management of types or states, and by default it may disappear after a certain period. The register is a ledger that has permanent IDs, 9 types, and state transitions and stays in the repository, and it and plan mode complement each other.",
+          "A plan in plan mode is a draft of the steps at hand; it has no management of types or states, and by default it may disappear after a certain period. The register is a ledger that has permanent IDs, 9 types, and state transitions and stays in the repository; the two complement each other.",
       },
       githubIssues: {
         question: "How is it different from GitHub Issues?",
@@ -199,8 +199,8 @@ export const en: Dictionary = {
         body: "It updates deliverables in line with the done criteria, and records the plan and results.",
       },
       {
-        title: "A person checks",
-        body: "Verify the results and, if necessary, make improvements the next register items.",
+        title: "A person checks it",
+        body: "Verify the results and, if necessary, turn the improvements into the next register items.",
       },
     ],
     summary:
@@ -297,7 +297,7 @@ export const en: Dictionary = {
     conversation: {
       init: {
         title: "Do the initial setup",
-        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty set of projects. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec), Dev Container, and Git hooks when you need them. ${docsLintNote}`,
+        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec), Dev Container, and Git hooks when you need them. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
@@ -425,7 +425,7 @@ May I proceed?`,
     command: {
       init: {
         title: "Do the initial setup",
-        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. ${docsLintNote}`,
+        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. Adding --kata-locale en makes the screens and the kata English. This gives you all the settings you need before filing and exec run. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
@@ -433,7 +433,7 @@ May I proceed?`,
       },
       fileTodo: {
         title: "File what you want to add to the landing page (Plan)",
-        body: "File the work of adding an FAQ section as a todo. Open the register ticket (Markdown) of the PJR-XXXX displayed, and add the background.",
+        body: "File the work of adding an FAQ section as a todo. Open the register ticket (Markdown) for the PJR-XXXX that is displayed, and add the background.",
       },
       fileIssue: {
         title: "Record what you notice, too, and build the list",
@@ -476,7 +476,7 @@ May I proceed?`,
       },
       commandReference: {
         title: "CLI Command Reference",
-        body: "Look up all the commands and options, including register.",
+        body: "You can look up all the commands and options, starting with register.",
       },
       overviewGuide: {
         title: "Overview Guide",
@@ -488,7 +488,7 @@ May I proceed?`,
     eyebrow: "What you can do now, and beyond",
     heading: "What's next",
     introduction:
-      "The register is the entrance for handling records, decisions, and work one item at a time. From there, it extends to planning and execution with schedule, recurring work with routine + job, and managing the quality of deliverables with kata. The register, schedule, and routine + job, which are available now, are shown here in the flow of the same cycle.",
+      "The register is the entry point for handling records, decisions, and work one item at a time. From there, it goes on to expand into planning and execution with schedule, recurring work with routine + job, and managing the quality of deliverables with kata. The register, schedule, and routine + job, which are available now, are shown here in the flow of the same cycle.",
     matrixLabel: "PDCA matrix showing what's next for SpecDojo",
     availableNow: "Available now",
     partlyAvailable: "Partly available, expanding",
@@ -534,7 +534,7 @@ May I proceed?`,
         },
         {
           title: "Ryu",
-          body: "You choose how to proceed according to the purpose and how well the kata are prepared. It decides how far to rely on kata as clues when creating deliverables.",
+          body: "You choose how to proceed according to the purpose and how well the kata are prepared. You decide how far to rely on kata as clues when creating deliverables.",
         },
       ],
       closing:
@@ -563,7 +563,7 @@ May I proceed?`,
     planMode: {
       heading: "When to use plan mode and when to use the register",
       introduction:
-        "The register is not a tool for finishing one item quickly, but a ledger that keeps the project's decisions and work in a verifiable form and has multiple agents execute them safely. Plan mode in AI tools complements the register as a draft of the steps.",
+        "The register is not a tool for finishing one item quickly, but a ledger that keeps the project's decisions and work in a verifiable form and has multiple agents execute the work safely. Plan mode in AI tools complements the register as a draft of the steps.",
       aspectHeader: "Aspect",
       planModeHeader: "Plan in plan mode (draft)",
       registerHeader: "SpecDojo's register (ledger)",
@@ -628,7 +628,7 @@ May I proceed?`,
       },
       {
         situation: "Decide the steps of the task at hand with AI",
-        tool: "Plans of agents (plan mode in Claude Code and Codex)",
+        tool: "Agent plans (plan mode in Claude Code and Codex)",
         relationship:
           "Complementary. The plan is a draft of the steps, and the register is a ledger that keeps decisions and work",
       },
@@ -644,7 +644,7 @@ May I proceed?`,
           "Distribute work to many AI agents and run a large amount in parallel",
         tool: "Beads / Gas Town",
         relationship:
-          "They are stronger at managing scale and dependencies. The register is on the side of keeping decisions",
+          "They are stronger at managing scale and dependencies. The register's part is keeping decisions",
       },
       {
         situation:
@@ -663,7 +663,7 @@ May I proceed?`,
     githubIssues: {
       heading: "Connect GitHub Issues and the register",
       strengths:
-        "GitHub Issues is suited to team discussion, notifications, and reports from people other than developers. Use the register when you bring what was discussed there to a granularity that an agent can execute.",
+        "GitHub Issues is suited to team discussion, notifications, and reports from people other than developers. Use the register when you break what was discussed there down to a granularity that an agent can execute.",
       limits:
         "However, because issues are visible to the team and trigger notifications, unsorted doubts and small decisions can be hard to write there. Also, because they have no done criteria, they can be hard to use as they are as instructions to an agent.",
       steps: [

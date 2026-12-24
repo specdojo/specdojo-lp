@@ -110,6 +110,9 @@ const improveCode = [
   `  --conclusion "${examples.faqConclusion}" --commit`,
 ];
 
+// --yes の init は質問を省くため、英語のページでは画面と型の言語を指定する。
+const initLocaleOption = lang === "en" ? " --kata-locale en" : "";
+
 const conversationGroups: StepGroup[] = [
   {
     title: getStarted.startGroup,
@@ -144,7 +147,7 @@ const commandGroups: StepGroup[] = [
       {
         ...command.init,
         code: [
-          `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec`,
+          `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec${initLocaleOption}`,
           ...docsLintCode,
         ],
       },
