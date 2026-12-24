@@ -425,7 +425,7 @@ May I proceed?`,
     command: {
       init: {
         title: "Do the initial setup",
-        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. Adding --kata-locale en makes the screens and the kata English. This gives you all the settings you need before filing and exec run. ${docsLintNote}`,
+        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. Adding --kata-locale en makes the screens and the kata English. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
