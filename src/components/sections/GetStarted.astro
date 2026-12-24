@@ -111,7 +111,16 @@ const improveCode = [
 ];
 
 // --yes の init は質問を省くため、英語のページでは画面と型の言語を指定する。
-const initLocaleOption = lang === "en" ? " --kata-locale en" : "";
+// 指定が横スクロールに隠れないように、英語のページだけ 2 行に分ける。
+const initYesCode =
+  lang === "en"
+    ? [
+        `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" \\`,
+        "  --provider claude --exec --kata-locale en",
+      ]
+    : [
+        `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec`,
+      ];
 
 const conversationGroups: StepGroup[] = [
   {
@@ -146,10 +155,7 @@ const commandGroups: StepGroup[] = [
       installStep,
       {
         ...command.init,
-        code: [
-          `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec${initLocaleOption}`,
-          ...docsLintCode,
-        ],
+        code: [...initYesCode, ...docsLintCode],
       },
       command.launch,
       { ...command.fileTodo, code: addTodoCode },
