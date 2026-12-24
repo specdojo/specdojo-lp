@@ -1,7 +1,6 @@
 import type { Dictionary } from "./index";
 
 // 英語の辞書。日本語の辞書（ja.ts）と同じキーをすべて持つ。
-// 英語の文書を公開するまで、文書へのリンクは日本語の文書へ向け、"(Japanese)" と添える。
 export const en: Dictionary = {
   meta: {
     title:
@@ -10,11 +9,11 @@ export const en: Dictionary = {
       "SpecDojo is a dojo for Continuous Specification Engineering (CSpE). By recording decisions and their reasons, giving them form as deliverables for needs, specifications, and designs, and continuing to sharpen them as things change, it supports development that does not increase comprehension debt.",
   },
   header: {
-    docs: "Docs (Japanese)",
+    docs: "Docs",
     switchLanguage: "Japanese",
   },
   footer: {
-    docs: "Documentation site (Japanese)",
+    docs: "Documentation site",
   },
   hero: {
     eyebrow: "Begin your Spec-Dō (the way of specification)",
@@ -24,13 +23,13 @@ export const en: Dictionary = {
     question:
       "AI has changed how fast we build. Can we keep understanding what we build?",
     background:
-      "People keep building, deciding, and changing things. But what something was built for, why a choice was made, and what assumptions lay behind it are lost over time. The faster we build deliverables with AI, the more important it becomes to understand, explain, and hand over the background behind them.",
+      "People keep building, deciding, and changing things. But what something was built for, why a choice was made, and what premises lay behind it are lost over time. The faster we build deliverables with AI, the more important it becomes to understand, explain, and hand over the background behind them.",
     introduction:
       "SpecDojo is a dojo for Continuous Specification Engineering (CSpE). Spec-Dō (the way of specification) is the nickname for this field. Through the practice of this field, which continuously maintains specifications, SpecDojo supports development that does not increase comprehension debt.",
     signature: "Record, give it form, and keep sharpening it.",
     startAction: "Start in 5 steps",
     runAction: "Run the cycle in 4 steps",
-    quickStartAction: "Read the Quick Start (Japanese)",
+    quickStartAction: "Read the Quick Start",
     metaphorNote:
       "“Humanity's greatest debt” is a metaphor to convey the size of the problem. It is not a claim based on an empirical comparison of the amounts of debts or the like.",
     mascotAlt:
@@ -40,7 +39,7 @@ export const en: Dictionary = {
     debt: {
       heading: "What is comprehension debt?",
       definition:
-        "Comprehension debt is the state in which future understanding, change, and handover take extra effort because the background, intent, and assumptions behind what was built or decided have not been fully shared, recorded, and updated.",
+        "Comprehension debt is the state in which future understanding, change, and handoff take extra effort because the background, intent, and premises behind what was built or decided have not been fully shared, recorded, and updated.",
       symptoms: [
         {
           title: "You can't tell why it was decided",
@@ -52,7 +51,7 @@ export const en: Dictionary = {
         },
         {
           title: "Work doesn't move forward without a certain person",
-          body: "Knowledge is concentrated in one person, and things are investigated all over again at every handover.",
+          body: "Knowledge is concentrated in one person, and things are investigated all over again at every handoff.",
         },
         {
           title: "You can't explain what AI built",
@@ -63,7 +62,7 @@ export const en: Dictionary = {
         "Comprehension debt is not simply a lack of documents. The problem is that the connection between how decisions were made and the deliverables is lost.",
     },
     speed: {
-      heading: "Building fast is not enough to last",
+      heading: "Building fast alone leaves nothing for the future",
       need: "Ask AI, and both code and documents take shape faster than before. But building fast and keeping things understandable are two different matters. What is needed is not more documents, but the ability to trace afterward what you aimed for, why you decided, what you built, and how you checked it.",
       approach:
         "SpecDojo lets you record the insights and decisions that arise in conversations, connect them to deliverables and execution, and update them even when changes occur.",

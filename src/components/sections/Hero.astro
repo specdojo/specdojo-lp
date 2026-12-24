@@ -3,13 +3,14 @@ import { Image } from "astro:assets";
 
 import dojoOtter from "../../assets/mascot/dojo-otter.webp";
 import { getDictionary, type Locale } from "../../i18n";
-import { quickStartUrl } from "../../lib/links";
+import { getQuickStartUrl } from "../../lib/links";
 
 interface Props {
   lang: Locale;
 }
 
-const { hero } = getDictionary(Astro.props.lang);
+const { lang } = Astro.props;
+const { hero } = getDictionary(lang);
 
 // 正式版のマスコットが完成するまで、暫定画像を表示する。
 // 見出しと問いかけは横幅いっぱいに置き、その下を本文（左）とマスコット（右）の 2 列にする。
@@ -48,7 +49,7 @@ const { hero } = getDictionary(Astro.props.lang);
           {hero.runAction}
         </a>
         <a
-          href={quickStartUrl}
+          href={getQuickStartUrl(lang)}
           class="inline-flex items-center rounded-full border border-outline px-6 py-2.5 text-label-large text-primary hover:bg-surface-container-low"
         >
           {hero.quickStartAction}
