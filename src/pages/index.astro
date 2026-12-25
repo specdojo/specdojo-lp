@@ -12,24 +12,25 @@ import Problems from "../components/sections/Problems.astro";
 import RegisterTypes from "../components/sections/RegisterTypes.astro";
 import Roadmap from "../components/sections/Roadmap.astro";
 import Supplement from "../components/sections/Supplement.astro";
+import { getDictionary } from "../i18n";
+
+const lang = "ja";
+const { meta } = getDictionary(lang);
 ---
 
-<BaseLayout
-  title="SpecDojo — 人類最大の借金、理解の負債。記して、形にして、磨き続ける。"
-  description="SpecDojo は、継続的仕様工学（Continuous Specification Engineering; CSpE）の道場です。判断とその理由を記し、要求・仕様・設計の成果物に形にし、変更に合わせて磨き続けることで、理解の負債を増やさない開発を支えます。"
->
-  <SiteHeader />
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <SiteHeader lang={lang} />
   <main class="mx-auto max-w-5xl px-6 py-16">
-    <Hero />
-    <Problems />
-    <RegisterTypes />
-    <Faq />
-    <Collaboration />
-    <GetStarted />
-    <NextSteps />
-    <Roadmap />
-    <Closing />
-    <Supplement />
+    <Hero lang={lang} />
+    <Problems lang={lang} />
+    <RegisterTypes lang={lang} />
+    <Faq lang={lang} />
+    <Collaboration lang={lang} />
+    <GetStarted lang={lang} />
+    <NextSteps lang={lang} />
+    <Roadmap lang={lang} />
+    <Closing lang={lang} />
+    <Supplement lang={lang} />
   </main>
-  <SiteFooter />
+  <SiteFooter lang={lang} />
 </BaseLayout>

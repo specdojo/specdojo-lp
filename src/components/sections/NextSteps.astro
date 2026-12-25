@@ -1,47 +1,30 @@
 ---
+import { getDictionary, type Locale } from "../../i18n";
 import {
-  commandReferenceUrl,
-  overviewGuideUrl,
-  quickStartUrl,
-  registerGuideUrl,
+  getCommandReferenceUrl,
+  getOverviewGuideUrl,
+  getQuickStartUrl,
+  getRegisterGuideUrl,
 } from "../../lib/links";
 
-type NextLink = {
-  title: string;
-  body: string;
-  href: string;
-};
+interface Props {
+  lang: Locale;
+}
 
-const nextLinks: NextLink[] = [
-  {
-    title: "Quick Start ガイド",
-    body: "最初の 10 分で、todo を 1 件起票し、agent に 1 件流すところまでを体験します。issue や decision の例も載っています。",
-    href: quickStartUrl,
-  },
-  {
-    title: "登録簿運用ガイド",
-    body: "epic を含む 9 つの種類と、それぞれの状態の進め方、depends_on による実行順序を確認します。",
-    href: registerGuideUrl,
-  },
-  {
-    title: "CLI コマンドリファレンス",
-    body: "register をはじめ、すべてのコマンドとオプションを調べられます。",
-    href: commandReferenceUrl,
-  },
-  {
-    title: "全体概要ガイド",
-    body: "成果物カタログ、schedule、AI による実行まで、SpecDojo の全体像をつかみます。",
-    href: overviewGuideUrl,
-  },
+const { lang } = Astro.props;
+const { nextSteps } = getDictionary(lang);
+
+const nextLinks = [
+  { ...nextSteps.links.quickStart, href: getQuickStartUrl(lang) },
+  { ...nextSteps.links.registerGuide, href: getRegisterGuideUrl(lang) },
+  { ...nextSteps.links.commandReference, href: getCommandReferenceUrl(lang) },
+  { ...nextSteps.links.overviewGuide, href: getOverviewGuideUrl(lang) },
 ];
 ---
 
 <section id="next" class="mt-20">
-  <h2 class="text-headline-medium text-on-surface">次の一歩</h2>
-  <p class="mt-4 text-body-large text-on-surface">
-    起票に慣れたら、decision で決め、仕様書に書き、change-request
-    で直す流れへ進みましょう。詳しくはドキュメントサイトで案内しています。
-  </p>
+  <h2 class="text-headline-medium text-on-surface">{nextSteps.heading}</h2>
+  <p class="mt-4 text-body-large text-on-surface">{nextSteps.introduction}</p>
   <ul class="mt-6 grid gap-6 md:grid-cols-2">
     {nextLinks.map((link) => (
       <li>

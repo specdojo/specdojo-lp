@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Closing from "../../components/sections/Closing.astro";
+import Collaboration from "../../components/sections/Collaboration.astro";
+import Faq from "../../components/sections/Faq.astro";
+import GetStarted from "../../components/sections/GetStarted.astro";
+import Hero from "../../components/sections/Hero.astro";
+import NextSteps from "../../components/sections/NextSteps.astro";
+import Problems from "../../components/sections/Problems.astro";
+import RegisterTypes from "../../components/sections/RegisterTypes.astro";
+import Roadmap from "../../components/sections/Roadmap.astro";
+import Supplement from "../../components/sections/Supplement.astro";
+import { getDictionary } from "../../i18n";
+
+// 節の並びは、日本語のページ（src/pages/index.astro）と同じにする。
+const lang = "en";
+const { meta } = getDictionary(lang);
+---
+
+<BaseLayout lang={lang} title={meta.title} description={meta.description}>
+  <SiteHeader lang={lang} />
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <Hero lang={lang} />
+    <Problems lang={lang} />
+    <RegisterTypes lang={lang} />
+    <Faq lang={lang} />
+    <Collaboration lang={lang} />
+    <GetStarted lang={lang} />
+    <NextSteps lang={lang} />
+    <Roadmap lang={lang} />
+    <Closing lang={lang} />
+    <Supplement lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>
