@@ -216,7 +216,7 @@ export const en: Dictionary = {
     introduction:
       "Once you have installed it, all you have to do is say what you want to do in conversation. Using a landing page under development as an example, try the steps in order from the top: file what you want to add, have AI execute it, check it, and record the next improvement.",
     approvalNote:
-      "The orchestrator executes operations that change state only after obtaining approval, and does not perform git push or destructive operations.",
+      "The orchestrator executes operations that change state only after obtaining approval. It pushes only to a defined set of branches, and does not push to main or perform destructive operations.",
     prerequisites: {
       heading: "What to prepare before you start",
       items: [
