@@ -5,6 +5,7 @@ import {
   getDirectoryLayoutUrl,
   getOrchestratorGuideUrl,
 } from "../../lib/links";
+import EnvironmentTabs from "../EnvironmentTabs.astro";
 import Tabs from "../Tabs.astro";
 
 interface Props {
@@ -20,6 +21,8 @@ type DialogLine = {
 type Step = {
   title: string;
   body: string;
+  // 作業する環境ごとのタブに分けて出す、初期設定のコマンド。
+  initCode?: string[];
   code?: string[];
   dialog?: readonly DialogLine[];
   providers?: boolean;
@@ -35,6 +38,7 @@ const { getStarted } = getDictionary(lang);
 const {
   prerequisites,
   layout,
+  tabs,
   speakers,
   examples,
   providers,
@@ -62,7 +66,6 @@ const installStep: Step = {
 };
 
 const docsLintCode = [
-  "",
   `# ${examples.docsLintComment}`,
   "npm install --save-dev @specdojo/docs-lint",
   "npx specdojo-docs-lint yaml-schema --modeline",
@@ -111,23 +114,22 @@ const improveCode = [
 ];
 
 // --yes の init は質問を省くため、英語のページでは画面と型の言語を指定する。
-// 指定が横スクロールに隠れないように、英語のページだけ 2 行に分ける。
-const initYesCode =
-  lang === "en"
-    ? [
-        `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" \\`,
-        "  --provider claude --exec --kata-locale en",
-      ]
-    : [
-        `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" --provider claude --exec`,
-      ];
+// 指定が横スクロールに隠れないように 2 行に分ける。
+const initYesCode = [
+  `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" \\`,
+  `  --provider claude --exec${lang === "en" ? " --kata-locale en" : ""}`,
+];
 
 const conversationGroups: StepGroup[] = [
   {
     title: getStarted.startGroup,
     steps: [
       installStep,
-      { ...conversation.init, code: ["npx specdojo init", ...docsLintCode] },
+      {
+        ...conversation.init,
+        initCode: ["npx specdojo init"],
+        code: docsLintCode,
+      },
       {
         ...conversation.launch,
         code: ["npm run orch:opus"],
@@ -155,7 +157,8 @@ const commandGroups: StepGroup[] = [
       installStep,
       {
         ...command.init,
-        code: [...initYesCode, ...docsLintCode],
+        initCode: initYesCode,
+        code: docsLintCode,
       },
       command.launch,
       { ...command.fileTodo, code: addTodoCode },
@@ -237,7 +240,14 @@ const commandGroups: StepGroup[] = [
     </ul>
   </figure>
 
-  <Tabs lang={lang}>
+  <Tabs
+    id="start"
+    label={tabs.label}
+    items={[
+      { key: "conversation", label: tabs.conversation },
+      { key: "command", label: tabs.command },
+    ]}
+  >
     <Fragment slot="conversation">
       {conversationGroups.map((group, groupIndex) => (
         <div
@@ -259,6 +269,13 @@ const commandGroups: StepGroup[] = [
                 <p class="mt-3 text-body-medium text-on-surface-variant">
                   {step.body}
                 </p>
+                {step.initCode && (
+                  <EnvironmentTabs
+                    lang={lang}
+                    id="conversation-environment"
+                    initCode={step.initCode}
+                  />
+                )}
                 {step.code && <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{step.code.join("\n")}</code></pre>}
                 {step.providers && (
                   <table class="mt-4 w-full text-left text-body-medium text-on-surface-variant">
@@ -344,6 +361,13 @@ const commandGroups: StepGroup[] = [
                 <p class="mt-3 text-body-medium text-on-surface-variant">
                   {step.body}
                 </p>
+                {step.initCode && (
+                  <EnvironmentTabs
+                    lang={lang}
+                    id="command-environment"
+                    initCode={step.initCode}
+                  />
+                )}
                 {step.code && <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{step.code.join("\n")}</code></pre>}
               </li>
             ))}

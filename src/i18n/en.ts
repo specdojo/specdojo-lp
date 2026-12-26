@@ -228,6 +228,11 @@ export const en: Dictionary = {
           title: "Claude Code, installed and logged in",
           body: "You need it when you work through conversation and when you have AI execute work. npm run orch:opus launches claude via specdojo orchestrator launch --provider claude. If you choose another provider, prepare its CLI.",
         },
+        {
+          title:
+            "To start with a Dev Container: Docker and the Dev Container CLI",
+          body: "Start Docker, and install the Dev Container CLI with npm install -g @devcontainers/cli. On Windows, use a WSL 2 terminal. Claude Code is also installed in the container, and you log in there.",
+        },
       ],
     },
     layout: {
@@ -249,6 +254,27 @@ export const en: Dictionary = {
       label: "How to start",
       conversation: "Start with a conversation",
       command: "Start with commands (reference)",
+    },
+    environments: {
+      label: "Working environment",
+      local: {
+        tab: "Your own terminal",
+        body: "Run it as is in the terminal you are using now.",
+      },
+      devcontainer: {
+        tab: "Dev Container (recommended)",
+        body: "Create a container with the tools you need, and work in tmux inside it. If there is no container yet, the second command creates one before entering tmux. The first time takes a while. From the next step on, run everything in this tmux session.",
+        hostComment: "Run in your own terminal",
+        loginComment: "First time only: launch Claude Code in tmux and log in",
+        notes: [
+          "If your Git name and email address are not set, set them inside the container.",
+          "Your work continues even if you close the terminal. The same bash command takes you back to where you were.",
+          "If you also use slides, a local LLM, or scheduled runs, add --devcontainer-preset full to init, and run npm install before you create the container.",
+        ],
+        guideBefore: "For preparation and troubleshooting, see the ",
+        guideLink: "Environment Setup Guide",
+        guideAfter: ".",
+      },
     },
     startGroup: "Start in 5 steps",
     runGroup: "Run the cycle in 4 steps",
@@ -297,7 +323,7 @@ export const en: Dictionary = {
     conversation: {
       init: {
         title: "Do the initial setup",
-        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec), Dev Container, and Git hooks when you need them. ${docsLintNote}`,
+        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec) and Git hooks when you need them. Choose one of the working environments below. You can also add a Dev Container later. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
@@ -425,7 +451,7 @@ May I proceed?`,
     command: {
       init: {
         title: "Do the initial setup",
-        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. Adding --kata-locale en makes the screens and the kata English. ${docsLintNote}`,
+        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. Adding --kata-locale en makes the screens and the kata English. Choose one of the working environments below. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",

@@ -230,6 +230,10 @@ export const ja = {
           title: "Claude Code の導入とログイン",
           body: "会話で進める場合と、AI に実行させる場合に必要です。npm run orch:opus は specdojo orchestrator launch --provider claude を経由して claude を起動します。ほかの provider を選ぶ場合は、その CLI を用意します。",
         },
+        {
+          title: "Dev Container で始める場合: Docker と Dev Container CLI",
+          body: "Docker を起動し、npm install -g @devcontainers/cli で Dev Container CLI を入れておきます。Windows では WSL 2 の端末を使います。Claude Code はコンテナの中にも入り、ログインはコンテナの中で行います。",
+        },
       ],
     },
     // リンクを含む文は、リンクの前・リンク・リンクの後に分ける。
@@ -250,6 +254,29 @@ export const ja = {
       label: "始め方",
       conversation: "会話で始める",
       command: "コマンドで始める（参考）",
+    },
+    // 初期設定の手順の中で選ぶ、作業する環境。
+    environments: {
+      label: "作業する環境",
+      local: {
+        tab: "手元の端末",
+        body: "いま使っている端末で、そのまま実行します。",
+      },
+      devcontainer: {
+        tab: "Dev Container（推奨）",
+        body: "必要な道具の入ったコンテナを作り、その中の tmux で作業します。コンテナがまだ無ければ、2 つ目のコマンドが作ってから tmux に入ります。初回は時間がかかります。次の手順からは、この tmux の中で実行します。",
+        hostComment: "手元の端末で実行する",
+        loginComment:
+          "初回だけ: tmux の中で Claude Code を起動し、ログインする",
+        notes: [
+          "Git の名前とメールアドレスが未設定なら、コンテナの中で設定します。",
+          "端末を閉じても作業は続きます。同じ bash のコマンドで、元の画面に戻れます。",
+          "スライド作成・ローカル LLM・定期実行も使う場合は、init に --devcontainer-preset full を付け、コンテナを作る前に npm install を実行します。",
+        ],
+        guideBefore: "準備と、うまくいかないときの対処は",
+        guideLink: "環境の準備ガイド",
+        guideAfter: "を参照してください。",
+      },
     },
     startGroup: "5 つの手順で始める",
     runGroup: "4 つの手順で回す",
@@ -301,7 +328,7 @@ export const ja = {
     conversation: {
       init: {
         title: "初期設定する",
-        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）・Dev Container・Git hook は、必要になったときに足せます。${docsLintNote}`,
+        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）と Git hook は、必要になったときに足せます。作業する環境は、下のどちらかを選びます。Dev Container は後から足すこともできます。${docsLintNote}`,
       },
       launch: {
         title: "オーケストレーターを起動する",
@@ -429,7 +456,7 @@ export const ja = {
     command: {
       init: {
         title: "初期設定する",
-        body: `コマンドだけで進める場合は、--yes を付けて質問を省き、プロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を先に作ります。これで、起票と exec run の前に必要な設定がそろいます。${docsLintNote}`,
+        body: `コマンドだけで進める場合は、--yes を付けて質問を省き、プロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を先に作ります。これで、起票と exec run の前に必要な設定がそろいます。作業する環境は、下のどちらかを選びます。${docsLintNote}`,
       },
       launch: {
         title: "オーケストレーターを起動する",
