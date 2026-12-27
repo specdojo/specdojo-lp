@@ -1,0 +1,62 @@
+---
+import { getDictionary, pagePaths, type Locale } from "../../i18n";
+import Dialog from "../Dialog.astro";
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const { getStarted, startSummary, hero } = getDictionary(lang);
+const startPath = pagePaths.start[lang];
+const runPath = `${startPath}#run`;
+
+// 手順の全体は、始め方のページ（GetStarted.astro）に載せる。
+const code = [
+  "npm install --save-dev specdojo",
+  "npx specdojo init",
+  "npm run orch:opus",
+];
+---
+
+<section id="start" class="mt-20">
+  <p class="text-label-large text-primary">{getStarted.eyebrow}</p>
+  <h2 class="mt-2 text-headline-medium text-on-surface">{getStarted.lead}</h2>
+  <p class="mt-4 text-body-large text-on-surface">{getStarted.firstItem}</p>
+  <div class="mt-6 grid gap-6 md:grid-cols-2">
+    <div class="min-w-0 rounded-large bg-surface-container-low p-6 shadow-elevation-1">
+      <h3 class="text-title-medium text-on-surface">
+        {startSummary.install.title}
+      </h3>
+      <p class="mt-2 text-body-medium text-on-surface-variant">
+        {startSummary.install.body}
+      </p>
+      <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{code.join("\n")}</code></pre>
+      <p class="mt-4 text-body-medium text-on-surface-variant">
+        {startSummary.install.note}
+      </p>
+    </div>
+    <div class="min-w-0 rounded-large bg-surface-container-low p-6 shadow-elevation-1">
+      <h3 class="text-title-medium text-on-surface">
+        {startSummary.talk.title}
+      </h3>
+      <Dialog lang={lang} lines={getStarted.conversation.fileTodo.dialog} />
+    </div>
+  </div>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a
+      href={startPath}
+      class="inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-label-large text-on-primary shadow-elevation-1 hover:shadow-elevation-2"
+    >
+      {startSummary.stepsAction}
+    </a>
+    <a
+      id="run"
+      data-moved-to={runPath}
+      href={runPath}
+      class="inline-flex items-center rounded-full bg-secondary px-6 py-2.5 text-label-large text-on-secondary shadow-elevation-1 hover:shadow-elevation-2"
+    >
+      {hero.runAction}
+    </a>
+  </div>
+</section>

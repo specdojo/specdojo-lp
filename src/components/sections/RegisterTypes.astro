@@ -7,7 +7,7 @@ interface Props {
 
 const { registerTypes } = getDictionary(Astro.props.lang);
 
-// register の 9 種類。最初の一歩として入りやすい todo を先頭にし、先頭の 3 種類を大きく見せる。
+// register の 9 種類。最初の一歩として入りやすい todo を先頭にし、先頭の 3 種類だけを見せ、残りは折りたたむ。
 const primaryTypes = ["todo", "decision", "issue"] as const;
 const secondaryTypes = [
   "epic",
@@ -49,19 +49,24 @@ const secondaryTypes = [
       </li>
     ))}
   </ul>
-  <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
-    {secondaryTypes.map((type) => (
-      <li class="rounded-small bg-surface-container-low p-4">
-        <p class="text-label-medium text-primary">{type}</p>
-        <h3 class="mt-1 text-title-small text-on-surface">
-          {registerTypes.types[type].title}
-        </h3>
-        <p class="mt-1 text-body-small text-on-surface-variant">
-          {registerTypes.types[type].body}
-        </p>
-      </li>
-    ))}
-  </ul>
+  <details class="mt-4 rounded-medium border border-outline-variant p-4">
+    <summary class="cursor-pointer text-title-small text-primary">
+      {registerTypes.moreTypes}
+    </summary>
+    <ul class="mt-4 grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+      {secondaryTypes.map((type) => (
+        <li class="rounded-small bg-surface-container-low p-4">
+          <p class="text-label-medium text-primary">{type}</p>
+          <h3 class="mt-1 text-title-small text-on-surface">
+            {registerTypes.types[type].title}
+          </h3>
+          <p class="mt-1 text-body-small text-on-surface-variant">
+            {registerTypes.types[type].body}
+          </p>
+        </li>
+      ))}
+    </ul>
+  </details>
   <div class="mt-6 rounded-large bg-secondary-container p-6">
     <ul class="list-disc space-y-2 pl-5 text-body-medium text-on-secondary-container">
       {registerTypes.ticketNotes.map((note) => (

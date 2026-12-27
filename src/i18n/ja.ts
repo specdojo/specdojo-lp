@@ -10,6 +10,20 @@ export const ja = {
     description:
       "SpecDojo は、継続的仕様工学（Continuous Specification Engineering; CSpE）の道場です。判断とその理由を記し、要求・仕様・設計の成果物に形にし、変更に合わせて磨き続けることで、理解の負債を増やさない開発を支えます。",
   },
+  startPage: {
+    meta: {
+      title: "SpecDojo の始め方 — 5 つの手順で始めて、4 つの手順で回す",
+      description:
+        "開発中のランディングページを例に、SpecDojo の導入から、会話での起票、AI による実行、確認、次の改善の記録までを、上から順に試せます。",
+    },
+  },
+  comparePage: {
+    meta: {
+      title: "SpecDojo とほかの道具との違い",
+      description:
+        "Claude Code や Codex の plan モード、GitHub Issues、Spec Kit・OpenSpec・Kiro などと SpecDojo の違いと、組み合わせ方をまとめました。",
+    },
+  },
   header: {
     docs: "ドキュメント",
     // 切り替え先の言語の名前。
@@ -143,6 +157,7 @@ export const ja = {
         body: "セッションや LLM を切り替えるときに、進行中のことと注意点を残します。次のセッションが読んで受け取ったら閉じます。",
       },
     },
+    moreTypes: "ほかの 6 つの種類を見る",
     ticketNotes: [
       "起票すると、1 件ごとに個票（Markdown）ができます。個票が記録の正本です。",
       "一覧は個票から生成されます。順番のある todo は depends_on（CLI の --depends-on）でつなぎ、先行項目が done / decided になるまで後続の実行を止めます。",
@@ -156,6 +171,7 @@ export const ja = {
     // 答えと「詳しく」のリンクの間に置く文字。
     linkSeparator: "",
     detailsLink: "詳しく",
+    compareLink: "ほかの道具との違いをまとめて見る",
     items: {
       planMode: {
         question: "Claude Code や Codex の plan モードと何が違うの？",
@@ -208,6 +224,18 @@ export const ja = {
     ],
     summary: "AI がつくる。人が理解する。判断と成果を、次につなぐ。",
     note: "実行・検証・承認の具体的な機能と自動化の範囲は、使う版や設定によって異なります。",
+  },
+  // トップページの始め方。手順の全体は getStarted に書く。
+  startSummary: {
+    install: {
+      title: "入れて、起動する",
+      body: "Git と npm の初期設定を済ませた、記録用のリポジトリで実行します。",
+      note: "npm run orch:opus は Claude Code を使います。ほかの AI を使う方法と、リポジトリの用意のしかたは、手順のページにあります。",
+    },
+    talk: {
+      title: "あとは、やりたいことを伝える",
+    },
+    stepsAction: "手順を見る",
   },
   getStarted: {
     eyebrow: "はじめよう",
@@ -491,68 +519,18 @@ export const ja = {
   roadmap: {
     eyebrow: "今できること、その先へ",
     heading: "これから",
-    introduction:
-      "register は、1 件ずつの記録・判断・作業を扱う入口です。そこから、schedule による計画と実行、routine + job による繰り返しの仕事、型による成果物の品質の管理へ広げていきます。いま使える register・schedule・routine + job を、同じ 1 周の流れで示します。",
-    matrixLabel: "SpecDojo のこれからを示す PDCA マトリクス",
-    availableNow: "いま使える",
-    partlyAvailable: "一部提供・拡充中",
-    // 狭い幅で、PDCA の段の名前と説明の間に置く文字。
-    phaseSeparator: "　",
-    phases: {
-      plan: "記して",
-      do: "形にして",
-      check: "磨き続ける（評価）",
-      action: "磨き続ける（確定・改善）",
+    now: {
+      title: "いま使える",
+      body: "register で 1 件ずつの記録・判断・作業を扱い、schedule で計画に沿って、routine + job で決まった時刻に、仕事を回せます。型（kata）の参照・作成、grade による評定、approach による実行も使えます。",
     },
-    // 各行は Plan・Do・Check・Action の順。
-    steps: {
-      register: [
-        "気づいたことを起票する",
-        "AI が実行する",
-        "人が確かめる",
-        "完了として残す。必要なら直す",
-      ],
-      schedule: [
-        "作る成果物を計画に並べる",
-        "順に実行する",
-        "品質を評価し、確かめる",
-        "確定して次の反復へ",
-      ],
-      routine: [
-        "何を・いつ・誰が確かめるかを決める",
-        "決まった時刻に自動で実行する",
-        "指名した AI が確かめる",
-        "合格したものだけ取り込み、続きから再開する",
-      ],
+    next: {
+      title: "広げていくこと",
+      body: "型の拡充など、成果物を保つ仕組みを整えていきます。すべての型がそろっているわけではありません。最新の範囲は、ドキュメントとリリース情報で確かめてください。",
     },
-    craft: {
-      heading: "作り方も、磨いていく",
-      introduction:
-        "上の PDCA は、仕事を回す流れです。その流れの中で成果物の品質を支えるのが、型（Kata）・技（Waza）・流（Ryu）です。仕事の回し方の register・schedule・routine + job はいま使えます。型（kata）の参照・作成、grade による評定、approach による実行もいま使えます。これから、型の拡充など、成果物を保つ仕組みを整えていきます。",
-      items: [
-        {
-          title: "型（Kata）",
-          body: "規約・作り方・完成例・雛形をそろえ、成果物の品質を支えます。何を書き、どう作り、どんな形に仕上げるかの手がかりになります。",
-        },
-        {
-          title: "技（Waza）",
-          body: "記録・実行・評価をつないで、仕事を進めます。register・schedule・routine + job は、その仕事の回し方です。",
-        },
-        {
-          title: "流（Ryu）",
-          body: "目的や型の整備状況に合わせて、進め方を選びます。型をどこまで手がかりにして成果物を作るかを決めます。",
-        },
-      ],
-      closing:
-        "仕事を回すだけでなく、作り方も磨いていく。型を整え、技で実行し、目的に合った流で成果物を育てていきます。",
-    },
-    cspe: {
-      eyebrow: "SpecDojo が実践する分野",
-      heading: "CSpE（継続的仕様工学）",
-      definition:
-        "仕様を一度「完成」させるのではなく、要求・判断・成果物・検証の関係を、変化に合わせて保ち続ける。継続的仕様工学（Continuous Specification Engineering; CSpE）は、プロダクトの構築と運用に必要な仕様と設計を、相互に参照できる成果物の体系として整え、判断とその理由を記録し、型に沿って作成して評定で品質を確かめ、運用の間も変更に合わせて保ち続ける分野です。Spec道（仕様道）はこの分野の愛称で、SpecDojo はその道場です。",
-      availability:
-        "register・schedule・routine + job はいま使えます。型の参照・作成、grade による評定、approach による実行もいま使えます。すべての型がそろっているわけではなく、型の拡充はこれからです。提供の状況は更新されるため、最新の範囲はドキュメントとリリース情報で確かめてください。",
+    links: {
+      overview: "SpecDojo の全体像",
+      ryu: "目的に合わせた進め方（流）",
+      cspe: "CSpE（継続的仕様工学）の考え方",
     },
   },
   closing: {
@@ -564,7 +542,6 @@ export const ja = {
     githubAction: "GitHub で見る",
   },
   supplement: {
-    eyebrow: "補足",
     heading: "ほかの道具との違い",
     planMode: {
       heading: "plan モードと register の使い分け",

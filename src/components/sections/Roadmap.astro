@@ -1,173 +1,46 @@
 ---
 import { getDictionary, type Locale } from "../../i18n";
+import {
+  getOverviewGuideUrl,
+  getPhilosophyUrl,
+  getRyuGuideUrl,
+} from "../../lib/links";
 
 interface Props {
   lang: Locale;
 }
 
-type RoadmapPhase = {
-  phase: string;
-  label: string;
-};
+const { lang } = Astro.props;
+const { roadmap } = getDictionary(lang);
 
-type RoadmapRow = {
-  name: string;
-  status: string;
-  available: boolean;
-  steps: readonly string[];
-};
-
-const { roadmap } = getDictionary(Astro.props.lang);
-const { craft, cspe } = roadmap;
-
-const roadmapPhases: RoadmapPhase[] = [
-  { phase: "Plan", label: roadmap.phases.plan },
-  { phase: "Do", label: roadmap.phases.do },
-  { phase: "Check", label: roadmap.phases.check },
-  { phase: "Action", label: roadmap.phases.action },
-];
-
-const roadmapRows: RoadmapRow[] = [
-  {
-    name: "register",
-    status: roadmap.availableNow,
-    available: true,
-    steps: roadmap.steps.register,
-  },
-  {
-    name: "schedule",
-    status: roadmap.availableNow,
-    available: true,
-    steps: roadmap.steps.schedule,
-  },
-  {
-    name: "routine + job",
-    status: roadmap.availableNow,
-    available: true,
-    steps: roadmap.steps.routine,
-  },
+const roadmapLinks = [
+  { title: roadmap.links.overview, href: getOverviewGuideUrl(lang) },
+  { title: roadmap.links.ryu, href: getRyuGuideUrl(lang) },
+  { title: roadmap.links.cspe, href: getPhilosophyUrl(lang) },
 ];
 ---
 
 <section id="roadmap" class="mt-20">
   <p class="text-label-large text-primary">{roadmap.eyebrow}</p>
   <h2 class="mt-2 text-headline-medium text-on-surface">{roadmap.heading}</h2>
-  <p class="mt-4 text-body-large text-on-surface">{roadmap.introduction}</p>
-
-  <ul class="mt-6 space-y-4 md:hidden">
-    {roadmapRows.map((row) => (
-      <li class="rounded-large bg-surface-container-low p-5 shadow-elevation-1">
-        <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="text-title-large text-on-surface">{row.name}</h3>
-          <span
-            class:list={[
-              "rounded-full px-3 py-1 text-label-medium",
-              row.available
-                ? "bg-primary-container text-on-primary-container"
-                : "bg-surface-container-highest text-on-surface-variant",
-            ]}
-          >
-            {row.status}
-          </span>
-        </div>
-        <dl class="mt-5 space-y-4">
-          {roadmapPhases.map((phase, index) => (
-            <div>
-              <dt class="text-label-large text-primary">
-                {phase.phase}
-                {roadmap.phaseSeparator}
-                {phase.label}
-              </dt>
-              <dd class="mt-1 text-body-medium text-on-surface-variant">
-                {row.steps[index]}
-              </dd>
-            </div>
-          ))}
-        </dl>
+  <ul class="mt-6 grid gap-6 md:grid-cols-2">
+    {[roadmap.now, roadmap.next].map((item) => (
+      <li class="rounded-medium bg-surface-container-low p-6 shadow-elevation-1">
+        <h3 class="text-title-medium text-on-surface">{item.title}</h3>
+        <p class="mt-2 text-body-medium text-on-surface-variant">{item.body}</p>
       </li>
     ))}
   </ul>
-
-  <div
-    role="table"
-    aria-label={roadmap.matrixLabel}
-    class="mt-6 hidden overflow-hidden rounded-large border border-outline-variant shadow-elevation-1 md:grid md:grid-cols-[minmax(9rem,1fr)_repeat(4,minmax(0,1fr))]"
+  <ul
+    id="cspe"
+    class="mt-6 flex scroll-mt-6 flex-wrap gap-x-6 gap-y-2 text-body-medium"
   >
-    <div role="row" class="contents">
-      <div role="columnheader" class="bg-primary-container px-4 py-4"></div>
-      {roadmapPhases.map((phase) => (
-        <div
-          role="columnheader"
-          class="bg-primary-container px-4 py-4 text-on-primary-container"
-        >
-          <p class="text-title-medium">{phase.phase}</p>
-          <p class="mt-1 text-label-medium">{phase.label}</p>
-        </div>
-      ))}
-    </div>
-    {roadmapRows.map((row) => (
-      <div role="row" class="contents">
-        <div
-          role="rowheader"
-          class="border-t border-outline-variant bg-surface-container px-4 py-5"
-        >
-          <p class="text-title-medium text-on-surface">{row.name}</p>
-          <span
-            class:list={[
-              "mt-2 inline-flex rounded-full px-3 py-1 text-label-medium",
-              row.available
-                ? "bg-primary-container text-on-primary-container"
-                : "bg-surface-container-highest text-on-surface-variant",
-            ]}
-          >
-            {row.status}
-          </span>
-        </div>
-        {row.steps.map((step) => (
-          <div
-            role="cell"
-            class="border-t border-outline-variant bg-surface px-4 py-5 text-body-medium text-on-surface-variant"
-          >
-            {step}
-          </div>
-        ))}
-      </div>
+    {roadmapLinks.map((link) => (
+      <li>
+        <a href={link.href} class="text-primary underline">
+          {link.title}
+        </a>
+      </li>
     ))}
-  </div>
-
-  <div class="mt-10">
-    <div class="flex flex-wrap items-center gap-3">
-      <h3 class="text-headline-small text-on-surface">{craft.heading}</h3>
-      <span class="rounded-full bg-surface-container-highest px-3 py-1 text-label-medium text-on-surface-variant">
-        {roadmap.partlyAvailable}
-      </span>
-    </div>
-    <p class="mt-4 text-body-large text-on-surface">{craft.introduction}</p>
-
-    <ul class="mt-6 grid gap-4 md:grid-cols-3">
-      {craft.items.map((item) => (
-        <li class="rounded-large bg-surface-container-low p-5 shadow-elevation-1">
-          <h4 class="text-title-large text-on-surface">{item.title}</h4>
-          <p class="mt-3 text-body-medium text-on-surface-variant">
-            {item.body}
-          </p>
-        </li>
-      ))}
-    </ul>
-
-    <p class="mt-6 text-body-large text-on-surface">{craft.closing}</p>
-  </div>
-
-  <div id="cspe" class="mt-10 rounded-large bg-primary-container p-6">
-    <p class="text-label-large text-on-primary-container">{cspe.eyebrow}</p>
-    <h3 class="mt-1 text-headline-small text-on-primary-container">
-      {cspe.heading}
-    </h3>
-    <p class="mt-4 text-body-large text-on-primary-container">
-      {cspe.definition}
-    </p>
-    <p class="mt-4 text-body-medium text-on-primary-container">
-      {cspe.availability}
-    </p>
-  </div>
+  </ul>
 </section>

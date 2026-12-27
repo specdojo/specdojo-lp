@@ -30,12 +30,12 @@ const toolSources: ToolSource[] = [
   { title: "Gas Town", href: "https://github.com/gastownhall/gastown" },
 ];
 
-// 補足（Supplement.astro）の中に置く。見出しは補足の h2 の下の h3。
+// 補足（Supplement.astro）の中に置く。見出しは補足の h1 の下の h2。
 ---
 
 <div id="tool-fit" class="mt-12 scroll-mt-6">
   <p class="text-label-large text-primary">{toolFit.eyebrow}</p>
-  <h3 class="mt-2 text-title-large text-on-surface">{toolFit.heading}</h3>
+  <h2 class="mt-2 text-title-large text-on-surface">{toolFit.heading}</h2>
   <p class="mt-4 text-body-large text-on-surface">{toolFit.introduction}</p>
 
   <ul class="mt-6 space-y-4 md:hidden">
@@ -104,9 +104,9 @@ const toolSources: ToolSource[] = [
     id="github-issues"
     class="mt-8 scroll-mt-6 rounded-large bg-secondary-container p-6"
   >
-    <h4 class="text-title-large text-on-secondary-container">
+    <h3 class="text-title-large text-on-secondary-container">
       {githubIssues.heading}
-    </h4>
+    </h3>
     <p class="mt-2 text-body-medium text-on-secondary-container">
       {githubIssues.strengths}
     </p>
