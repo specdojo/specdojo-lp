@@ -291,13 +291,13 @@ export const en: Dictionary = {
       },
       devcontainer: {
         tab: "Dev Container (recommended)",
-        body: "Create a container with the tools you need, and work in tmux inside it. If there is no container yet, the second command creates one before entering tmux. The first time takes a while. From the next step on, run everything in this tmux session.",
+        body: "Create a container with the tools you need, and work in tmux inside it. If there is no container yet, the last bash command creates one before entering tmux. The first time takes a while. From the next step on, run everything in this tmux session.",
         hostComment: "Run in your own terminal",
         loginComment: "First time only: launch Claude Code in tmux and log in",
         notes: [
-          "If your Git name and email address are not set, set them inside the container.",
+          "Set your Git name and email address both in your own terminal and inside the container.",
           "Your work continues even if you close the terminal. The same bash command takes you back to where you were.",
-          "If you also use slides, a local LLM, or scheduled runs, add --devcontainer-preset full to init, and run npm install before you create the container.",
+          "If you also use a local LLM or scheduled runs, add --devcontainer-preset full to init.",
         ],
         guideBefore: "For preparation and troubleshooting, see the ",
         guideLink: "Environment Setup Guide",
@@ -318,7 +318,9 @@ export const en: Dictionary = {
       mobileFaqTitle: "Make the FAQ answers easier to read on smartphones",
       faqConclusion:
         "Added an FAQ section and answered 5 questions that come up often in inquiries",
-      commitMessage: "chore: install SpecDojo",
+      initCommitMessage: "chore: install SpecDojo",
+      projectCommitMessage: "chore: add project prj-0001",
+      connectCommitMessage: "chore: connect landing-page and keep filed items",
       docsLintComment: "Optional: to add checks for SpecDojo documents",
       docsSiteComment: "Optional: to build a documentation site",
       reposComment:
@@ -351,11 +353,11 @@ export const en: Dictionary = {
     conversation: {
       init: {
         title: "Do the initial setup",
-        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec) and Git hooks when you need them. Choose one of the working environments below. You can also add a Dev Container later. ${docsLintNote}`,
+        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. Commit the created files to main yourself, as the shared foundation. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec) and Git hooks when you need them. Choose one of the working environments below. You can also add a Dev Container later. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
-        body: "SpecDojo includes an interactive orchestrator that turns conversation into CLI operations. Launch it with the script added in the initial setup, and create the project in the conversation after launch. If you chose another provider, launch it with the following script.",
+        body: "SpecDojo includes an interactive orchestrator that turns conversation into CLI operations. Launch it with the script added in the initial setup, and in the conversation after launch, create the project and project/prj-0001/develop, the integration branch that gathers its records. The orchestrator does not commit to main. If you chose another provider, launch it with the following script.",
         dialog: [
           {
             you: "I want to start the Landing page improvements project in this repository. Create the project.",
@@ -364,6 +366,13 @@ export const en: Dictionary = {
             orchestrator: `I'll create the project.
 - Details: I'll run config init --project prj-0001 --name "Landing page improvements" to create the project settings, the register, and the human member roster.
 - Impact: This creates new settings files and register files. Nothing is committed at this point.
+May I proceed?`,
+          },
+          { you: "Yes, please." },
+          {
+            orchestrator: `The project is created. Next, I'll create the integration branch.
+- Details: I'll create project/prj-0001/develop from main, switch to it, and commit the project settings there.
+- Impact: From now on, records and the results of work gather in this branch. I won't commit to main.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -466,7 +475,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 improvement todo and mark the FAQ item as done.
 - Details: I'll file “Make the FAQ answers easier to read on smartphones” as a todo, and specify the original FAQ item as the preceding item with depends_on. In the FAQ item, I'll record the conclusion “Added an FAQ section and answered 5 questions that come up often in inquiries”.
-- Impact: This updates the register tickets, events, list, and logs in the project's register, and makes 2 commits to develop. The landing page repository is not changed.
+- Impact: This updates the register tickets, events, list, and logs in the project's register, and makes 2 commits to the integration branch project/prj-0001/develop. The landing page repository is not changed.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -479,11 +488,11 @@ May I proceed?`,
     command: {
       init: {
         title: "Do the initial setup",
-        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. Adding --kata-locale en makes the screens and the kata English. Choose one of the working environments below. ${docsLintNote}`,
+        body: `Answer the three questions of init (language, provider, and nickname), and commit the created files to main as the shared foundation. Answer en for the language, so that the screens and the kata are in English, and claude for the provider. Choose one of the working environments below. ${docsLintNote}`,
       },
       launch: {
-        title: "Launch the orchestrator",
-        body: "You don't need this when you work with commands (this step is only for working through conversation).",
+        title: "Create the project and the integration branch",
+        body: "Create project/prj-0001/develop, the integration branch that gathers the records, from main and switch to it. On that branch, create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec). This gives you all the settings you need before filing and exec run. You don't need to launch the orchestrator.",
       },
       fileTodo: {
         title: "File what you want to add to the landing page (Plan)",

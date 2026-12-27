@@ -18,7 +18,8 @@ type Step = {
   title: string;
   body: string;
   // 作業する環境ごとのタブに分けて出す、初期設定のコマンド。
-  initCode?: string[];
+  initCommand?: string;
+  commitCode?: string[];
   code?: string[];
   dialog?: readonly DialogLine[];
   providers?: boolean;
@@ -54,7 +55,7 @@ const installStep: Step = {
   code: [
     "mkdir -p landing-page-workspace/landing-page-specdojo",
     "cd landing-page-workspace/landing-page-specdojo",
-    "git init -b develop",
+    "git init -b main",
     "npm init -y",
     "npm install --save-dev specdojo",
   ],
@@ -108,11 +109,18 @@ const improveCode = [
   `  --conclusion "${examples.faqConclusion}" --commit`,
 ];
 
-// --yes の init は質問を省くため、英語のページでは画面と型の言語を指定する。
-// 指定が横スクロールに隠れないように 2 行に分ける。
-const initYesCode = [
-  `npx specdojo init --yes --project prj-0001 --name "${examples.projectName}" \\`,
-  `  --provider claude --exec${lang === "en" ? " --kata-locale en" : ""}`,
+// 作られたファイルを、共通の土台として main に commit する。
+const initCommitCode = [
+  "git add .",
+  `git commit -m "${examples.initCommitMessage}"`,
+];
+
+const createProjectCode = [
+  "git switch -c project/prj-0001/develop main",
+  "npx specdojo init --exec --provider claude --project prj-0001 \\",
+  `  --name "${examples.projectName}"`,
+  "git add .",
+  `git commit -m "${examples.projectCommitMessage}"`,
 ];
 
 const conversationGroups: StepGroup[] = [
@@ -122,7 +130,8 @@ const conversationGroups: StepGroup[] = [
       installStep,
       {
         ...conversation.init,
-        initCode: ["npx specdojo init"],
+        initCommand: "npx specdojo init",
+        commitCode: initCommitCode,
         code: docsLintCode,
       },
       {
@@ -152,10 +161,11 @@ const commandGroups: StepGroup[] = [
       installStep,
       {
         ...command.init,
-        initCode: initYesCode,
+        initCommand: "npx specdojo init",
+        commitCode: initCommitCode,
         code: docsLintCode,
       },
-      command.launch,
+      { ...command.launch, code: createProjectCode },
       { ...command.fileTodo, code: addTodoCode },
       { ...command.fileIssue, code: addIssueAndBuildCode },
     ],
@@ -169,7 +179,7 @@ const commandGroups: StepGroup[] = [
           ...reposConfigCode,
           "",
           "git add -A",
-          `git commit -m "${examples.commitMessage}"`,
+          `git commit -m "${examples.connectCommitMessage}"`,
         ],
       },
       { ...command.execute, code: [...execCode, "", ...execLogCode] },
@@ -264,11 +274,12 @@ const commandGroups: StepGroup[] = [
                 <p class="mt-3 text-body-medium text-on-surface-variant">
                   {step.body}
                 </p>
-                {step.initCode && (
+                {step.initCommand && step.commitCode && (
                   <EnvironmentTabs
                     lang={lang}
                     id="conversation-environment"
-                    initCode={step.initCode}
+                    initCommand={step.initCommand}
+                    commitCode={step.commitCode}
                   />
                 )}
                 {step.code && <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{step.code.join("\n")}</code></pre>}
@@ -335,11 +346,12 @@ const commandGroups: StepGroup[] = [
                 <p class="mt-3 text-body-medium text-on-surface-variant">
                   {step.body}
                 </p>
-                {step.initCode && (
+                {step.initCommand && step.commitCode && (
                   <EnvironmentTabs
                     lang={lang}
                     id="command-environment"
-                    initCode={step.initCode}
+                    initCommand={step.initCommand}
+                    commitCode={step.commitCode}
                   />
                 )}
                 {step.code && <pre class="mt-4 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{step.code.join("\n")}</code></pre>}

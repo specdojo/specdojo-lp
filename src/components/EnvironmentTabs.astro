@@ -7,17 +7,19 @@ interface Props {
   lang: Locale;
   /** ページの中で重ならない ID。 */
   id: string;
-  /** 初期設定のコマンド。Dev Container では最後に --devcontainer を足す。 */
-  initCode: readonly string[];
+  /** 初期設定のコマンド。Dev Container では --devcontainer を足す。 */
+  initCommand: string;
+  /** 作られたファイルを commit するコマンド。コンテナを作る前に実行する。 */
+  commitCode: readonly string[];
 }
 
-const { lang, id, initCode } = Astro.props;
+const { lang, id, initCommand, commitCode } = Astro.props;
 const { environments } = getDictionary(lang).getStarted;
 
 const containerCode = [
   `# ${environments.devcontainer.hostComment}`,
-  ...initCode.slice(0, -1),
-  `${initCode.at(-1)} --devcontainer`,
+  `${initCommand} --devcontainer`,
+  ...commitCode,
   "bash .specdojo/host/devcontainer-tmux.sh .",
   "",
   `# ${environments.devcontainer.loginComment}`,
@@ -39,7 +41,7 @@ const containerCode = [
     <p class="text-body-medium text-on-surface-variant">
       {environments.local.body}
     </p>
-    <pre class="mt-3 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{initCode.join("\n")}</code></pre>
+    <pre class="mt-3 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{[initCommand, ...commitCode].join("\n")}</code></pre>
   </Fragment>
   <Fragment slot="devcontainer">
     <p class="text-body-medium text-on-surface-variant">

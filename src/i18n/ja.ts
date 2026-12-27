@@ -292,14 +292,14 @@ export const ja = {
       },
       devcontainer: {
         tab: "Dev Container（推奨）",
-        body: "必要な道具の入ったコンテナを作り、その中の tmux で作業します。コンテナがまだ無ければ、2 つ目のコマンドが作ってから tmux に入ります。初回は時間がかかります。次の手順からは、この tmux の中で実行します。",
+        body: "必要な道具の入ったコンテナを作り、その中の tmux で作業します。コンテナがまだ無ければ、最後の bash のコマンドが作ってから tmux に入ります。初回は時間がかかります。次の手順からは、この tmux の中で実行します。",
         hostComment: "手元の端末で実行する",
         loginComment:
           "初回だけ: tmux の中で Claude Code を起動し、ログインする",
         notes: [
-          "Git の名前とメールアドレスが未設定なら、コンテナの中で設定します。",
+          "Git の名前とメールアドレスは、手元の端末とコンテナの中のそれぞれで設定します。",
           "端末を閉じても作業は続きます。同じ bash のコマンドで、元の画面に戻れます。",
-          "スライド作成・ローカル LLM・定期実行も使う場合は、init に --devcontainer-preset full を付け、コンテナを作る前に npm install を実行します。",
+          "ローカル LLM・定期実行も使う場合は、init に --devcontainer-preset full を付けます。",
         ],
         guideBefore: "準備と、うまくいかないときの対処は",
         guideLink: "環境の準備ガイド",
@@ -320,7 +320,9 @@ export const ja = {
       ogpTitle: "SNS で共有したときに表示される画像（OGP）がない",
       mobileFaqTitle: "FAQ の回答をスマートフォンで読みやすくする",
       faqConclusion: "FAQ の節を加え、問い合わせの多い 5 つの質問に答えた",
-      commitMessage: "chore: SpecDojo を導入する",
+      initCommitMessage: "chore: SpecDojo を導入する",
+      projectCommitMessage: "chore: プロジェクト prj-0001 を加える",
+      connectCommitMessage: "chore: landing-page をつなぎ、起票した項目を残す",
       docsLintComment: "任意: SpecDojo 文書向けの検査を追加する場合",
       docsSiteComment: "任意: 文書サイトを作る場合",
       reposComment:
@@ -356,11 +358,11 @@ export const ja = {
     conversation: {
       init: {
         title: "初期設定する",
-        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）と Git hook は、必要になったときに足せます。作業する環境は、下のどちらかを選びます。Dev Container は後から足すこともできます。${docsLintNote}`,
+        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。作られたファイルは、共通の土台として自分で main に commit します。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）と Git hook は、必要になったときに足せます。作業する環境は、下のどちらかを選びます。Dev Container は後から足すこともできます。${docsLintNote}`,
       },
       launch: {
         title: "オーケストレーターを起動する",
-        body: "SpecDojo には、会話を CLI の操作に置き換えてくれる対話型オーケストレーターが入っています。初期設定で追加された script で起動し、起動後の会話でプロジェクトを作ります。ほかの provider を選んだ場合は、次の script で起動します。",
+        body: "SpecDojo には、会話を CLI の操作に置き換えてくれる対話型オーケストレーターが入っています。初期設定で追加された script で起動し、起動後の会話でプロジェクトと、その記録を集める統合ブランチ project/prj-0001/develop を作ります。オーケストレーターは main に commit しません。ほかの provider を選んだ場合は、次の script で起動します。",
         dialog: [
           {
             you: "このリポジトリで、LP サイト改善プロジェクトを始めたい。プロジェクトを作って。",
@@ -369,6 +371,13 @@ export const ja = {
             orchestrator: `プロジェクトを作ります。
 ・中身: config init --project prj-0001 --name "LP サイト改善プロジェクト" を実行し、プロジェクトの設定・登録簿・人の名簿を作ります。
 ・影響: 設定ファイルと登録簿のファイルを新しく作ります。この時点では commit しません。
+よろしいですか？`,
+          },
+          { you: "お願いします。" },
+          {
+            orchestrator: `プロジェクトを作りました。続けて、統合ブランチを作ります。
+・中身: main から project/prj-0001/develop を作って切り替え、プロジェクトの設定をそこへ commit します。
+・影響: これからの記録と作業の結果は、このブランチに集まります。main には commit しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -471,7 +480,7 @@ export const ja = {
           {
             orchestrator: `改善の todo を 1 件起票し、FAQ の項目を完了にします。
 ・中身: 「FAQ の回答をスマートフォンで読みやすくする」を todo として起票し、depends_on で元の FAQ の項目を先行に指定します。FAQ の項目には「FAQ の節を加え、問い合わせの多い 5 つの質問に答えた」と結論を記録します。
-・影響: プロジェクトの登録簿の個票・イベント・一覧・ログを更新し、develop へ 2 件 commit します。LP のリポジトリは変更しません。
+・影響: プロジェクトの登録簿の個票・イベント・一覧・ログを更新し、統合ブランチ project/prj-0001/develop へ 2 件 commit します。LP のリポジトリは変更しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -484,11 +493,11 @@ export const ja = {
     command: {
       init: {
         title: "初期設定する",
-        body: `コマンドだけで進める場合は、--yes を付けて質問を省き、プロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を先に作ります。これで、起票と exec run の前に必要な設定がそろいます。作業する環境は、下のどちらかを選びます。${docsLintNote}`,
+        body: `init の 3 つの質問（言語・provider・ニックネーム）に答え、作られたファイルを共通の土台として main に commit します。provider には claude と答えます。作業する環境は、下のどちらかを選びます。${docsLintNote}`,
       },
       launch: {
-        title: "オーケストレーターを起動する",
-        body: "コマンドで進める場合は不要です（会話で進める場合だけの手順です）。",
+        title: "プロジェクトと統合ブランチを作る",
+        body: "記録を集める統合ブランチ project/prj-0001/develop を main から作って切り替え、その上にプロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を作ります。これで、起票と exec run の前に必要な設定がそろいます。オーケストレーターの起動は要りません。",
       },
       fileTodo: {
         title: "LP に加えたいことを起票する（Plan）",
