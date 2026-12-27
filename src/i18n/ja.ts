@@ -230,7 +230,7 @@ export const ja = {
     install: {
       title: "入れて、起動する",
       body: "Git と npm の初期設定を済ませた、記録用のリポジトリで実行します。",
-      note: "npm run orch:opus は Claude Code を使います。ほかの AI を使う方法と、リポジトリの用意のしかたは、手順のページにあります。",
+      note: "npm run orch:opus は Claude Code を使います。手順のページには、Dev Container（推奨）で始める方法、ほかの AI を使う方法、リポジトリの用意のしかたがあります。",
     },
     talk: {
       title: "あとは、やりたいことを伝える",
@@ -258,6 +258,10 @@ export const ja = {
           title: "Claude Code の導入とログイン",
           body: "会話で進める場合と、AI に実行させる場合に必要です。npm run orch:opus は specdojo orchestrator launch --provider claude を経由して claude を起動します。ほかの provider を選ぶ場合は、その CLI を用意します。",
         },
+        {
+          title: "Dev Container で始める場合: Docker と Dev Container CLI",
+          body: "Docker を起動し、npm install -g @devcontainers/cli で Dev Container CLI を入れておきます。Windows では WSL 2 の端末を使います。Claude Code はコンテナの中にも入り、ログインはコンテナの中で行います。",
+        },
       ],
     },
     // リンクを含む文は、リンクの前・リンク・リンクの後に分ける。
@@ -279,6 +283,32 @@ export const ja = {
       conversation: "会話で始める",
       command: "コマンドで始める（参考）",
     },
+    // 初期設定の手順の中で選ぶ、作業する環境。
+    environments: {
+      label: "作業する環境",
+      local: {
+        tab: "手元の端末",
+        body: "いま使っている端末で、そのまま実行します。",
+      },
+      devcontainer: {
+        tab: "Dev Container（推奨）",
+        body: "必要な道具の入ったコンテナを作り、その中の tmux で作業します。コンテナがまだ無ければ、最後の bash のコマンドが作ってから tmux に入ります。初回は時間がかかります。次の手順からは、この tmux の中で実行します。",
+        hostComment: "手元の端末で実行する",
+        gitComment:
+          "初回だけ: tmux の中で Git の名前とメールアドレスを設定する",
+        loginComment:
+          "初回だけ: tmux の中で Claude Code を起動し、ログインする",
+        notes: [
+          "Git の名前とメールアドレスは、手元の端末とは別に、コンテナの中でも設定します。無いと、最初の commit で止まります。",
+          "コンテナを作ると .devcontainer/devcontainer-lock.json ができます。コンテナに入れる道具の版をそろえるファイルなので、次の手順でプロジェクトの設定と一緒に commit します。",
+          "端末を閉じても作業は続きます。同じ bash のコマンドで、元の画面に戻れます。",
+          "ローカル LLM・定期実行も使う場合は、init に --devcontainer-preset full を付けます。",
+        ],
+        guideBefore: "準備と、うまくいかないときの対処は",
+        guideLink: "環境の準備ガイド",
+        guideAfter: "を参照してください。",
+      },
+    },
     startGroup: "5 つの手順で始める",
     runGroup: "4 つの手順で回す",
     speakers: {
@@ -293,7 +323,9 @@ export const ja = {
       ogpTitle: "SNS で共有したときに表示される画像（OGP）がない",
       mobileFaqTitle: "FAQ の回答をスマートフォンで読みやすくする",
       faqConclusion: "FAQ の節を加え、問い合わせの多い 5 つの質問に答えた",
-      commitMessage: "chore: SpecDojo を導入する",
+      initCommitMessage: "chore: SpecDojo を導入する",
+      projectCommitMessage: "chore: プロジェクト prj-0001 を加える",
+      connectCommitMessage: "chore: landing-page をつなぎ、起票した項目を残す",
       docsLintComment: "任意: SpecDojo 文書向けの検査を追加する場合",
       docsSiteComment: "任意: 文書サイトを作る場合",
       reposComment:
@@ -329,11 +361,11 @@ export const ja = {
     conversation: {
       init: {
         title: "初期設定する",
-        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）・Dev Container・Git hook は、必要になったときに足せます。${docsLintNote}`,
+        body: `対話式の init は、言語・provider（使う AI）・ニックネームの 3 問だけを聞きます。選んだ言語は、その後の画面・型・CLI が書く文に使われます。オーケストレーターの本文・skill・起動 script と、空の projects が作られます。ニックネームは Git 管理外の手元設定に保存されます。作られたファイルは、共通の土台として自分で main に commit します。プロジェクト（ID は prj-0001）・登録簿・人の名簿は、次の手順でオーケストレーターを起動したあと、会話で作ります。AI の実行設定（exec）と Git hook は、必要になったときに足せます。作業する環境は、下のどちらかを選びます。Dev Container は後から足すこともできます。${docsLintNote}`,
       },
       launch: {
         title: "オーケストレーターを起動する",
-        body: "SpecDojo には、会話を CLI の操作に置き換えてくれる対話型オーケストレーターが入っています。初期設定で追加された script で起動し、起動後の会話でプロジェクトを作ります。ほかの provider を選んだ場合は、次の script で起動します。",
+        body: "SpecDojo には、会話を CLI の操作に置き換えてくれる対話型オーケストレーターが入っています。初期設定で追加された script で起動し、起動後の会話でプロジェクトと、その記録を集める統合ブランチ project/prj-0001/develop を作ります。オーケストレーターは main に commit しません。ほかの provider を選んだ場合は、次の script で起動します。",
         dialog: [
           {
             you: "このリポジトリで、LP サイト改善プロジェクトを始めたい。プロジェクトを作って。",
@@ -342,6 +374,13 @@ export const ja = {
             orchestrator: `プロジェクトを作ります。
 ・中身: config init --project prj-0001 --name "LP サイト改善プロジェクト" を実行し、プロジェクトの設定・登録簿・人の名簿を作ります。
 ・影響: 設定ファイルと登録簿のファイルを新しく作ります。この時点では commit しません。
+よろしいですか？`,
+          },
+          { you: "お願いします。" },
+          {
+            orchestrator: `プロジェクトを作りました。続けて、統合ブランチを作ります。
+・中身: main から project/prj-0001/develop を作って切り替え、プロジェクトの設定をそこへ commit します。
+・影響: これからの記録と作業の結果は、このブランチに集まります。main には commit しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -357,7 +396,7 @@ export const ja = {
           {
             orchestrator: `todo を 1 件起票します。
 ・中身: 種類は todo、タイトルは「LP によくある質問（FAQ）の節を加える」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成します。この時点では commit しません。
+・影響: プロジェクトの登録簿に個票とイベントを作成し、project/prj-0001/develop へ commit します。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -373,7 +412,7 @@ export const ja = {
           {
             orchestrator: `issue を 1 件起票し、登録簿の一覧を作ります。
 ・中身: 種類は issue、タイトルは「SNS で共有したときに表示される画像（OGP）がない」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成し、一覧とログを更新します。この時点では commit しません。
+・影響: プロジェクトの登録簿に個票とイベントを作成し、project/prj-0001/develop へ commit します。一覧とログも更新します。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -381,7 +420,7 @@ export const ja = {
       },
       connectRepo: {
         title: "LP のリポジトリをつなぐ",
-        body: "開発中の LP（landing-page）を、設定の repos に宣言します。宣言したリポジトリだけを、AI が読み書きできます。追加したらオーケストレーターを起動し直します。AI の作業は commit 済みの内容から作る作業領域で行うため、ここまでの設定と個票は commit しておきます。",
+        body: "開発中の LP（landing-page）を、設定の repos に宣言します。宣言したリポジトリだけを、AI が読み書きできます。追加したらオーケストレーターを起動し直します。AI の作業は commit 済みの内容から作る作業領域で行うため、設定の変更も commit します。",
         dialog: [
           {
             you: "LP のリポジトリ ../landing-page を、このプロジェクトにつないで。",
@@ -389,7 +428,7 @@ export const ja = {
           {
             orchestrator: `LP のリポジトリをプロジェクトにつなぎます。
 ・中身: specdojo.config.json の repos に、名前 landing-page、パス ../landing-page、統合先 main として追加します。
-・影響: プロジェクトの設定ファイルを更新し、ここまでの設定と個票をプロジェクトのリポジトリへ commit します。LP のリポジトリ自体は変更しません。
+・影響: プロジェクトの設定ファイルを更新し、project/prj-0001/develop へ commit します。LP のリポジトリ自体は変更しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -425,7 +464,7 @@ export const ja = {
       },
       check: {
         title: "確かめる（Check）",
-        body: "AI がまとめた報告で完了条件ごとの検証結果を読み、landing-page を手元で動かして FAQ の表示を確かめます。",
+        body: "AI がまとめた報告で完了条件ごとの検証結果を読み、landing-page を手元で動かして FAQ の表示を確かめます。Dev Container から外に公開しているのは 5173 番だけです。Astro や Vite なら npm --prefix ../landing-page run dev -- --host --port 5173 で動かし、http://localhost:5173 を開きます。",
         dialog: [
           { you: "報告を見せて。" },
           {
@@ -444,7 +483,7 @@ export const ja = {
           {
             orchestrator: `改善の todo を 1 件起票し、FAQ の項目を完了にします。
 ・中身: 「FAQ の回答をスマートフォンで読みやすくする」を todo として起票し、depends_on で元の FAQ の項目を先行に指定します。FAQ の項目には「FAQ の節を加え、問い合わせの多い 5 つの質問に答えた」と結論を記録します。
-・影響: プロジェクトの登録簿の個票・イベント・一覧・ログを更新し、develop へ 2 件 commit します。LP のリポジトリは変更しません。
+・影響: プロジェクトの登録簿の個票・イベント・一覧・ログを更新し、統合ブランチ project/prj-0001/develop へ 2 件 commit します。LP のリポジトリは変更しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -457,11 +496,11 @@ export const ja = {
     command: {
       init: {
         title: "初期設定する",
-        body: `コマンドだけで進める場合は、--yes を付けて質問を省き、プロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を先に作ります。これで、起票と exec run の前に必要な設定がそろいます。${docsLintNote}`,
+        body: `init の 3 つの質問（言語・provider・ニックネーム）に答え、作られたファイルを共通の土台として main に commit します。provider には claude と答えます。作業する環境は、下のどちらかを選びます。${docsLintNote}`,
       },
       launch: {
-        title: "オーケストレーターを起動する",
-        body: "コマンドで進める場合は不要です（会話で進める場合だけの手順です）。",
+        title: "プロジェクトと統合ブランチを作る",
+        body: "記録を集める統合ブランチ project/prj-0001/develop を main から作って切り替え、その上にプロジェクト（ID は prj-0001）・登録簿・人の名簿と、AI の実行設定（--exec）を作ります。これで、起票と exec run の前に必要な設定がそろいます。オーケストレーターの起動は要りません。",
       },
       fileTodo: {
         title: "LP に加えたいことを起票する（Plan）",
@@ -481,7 +520,7 @@ export const ja = {
       },
       check: {
         title: "確かめる（Check）",
-        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。",
+        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。Dev Container から外に公開しているのは 5173 番だけです。Astro や Vite なら、下のコマンドの後ろに -- --host --port 5173 を付けて動かし、http://localhost:5173 を開きます。",
       },
       improve: {
         title: "完了として残し、次の改善を記す（Action）",

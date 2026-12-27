@@ -15,6 +15,8 @@ const runPath = `${startPath}#run`;
 const code = [
   "npm install --save-dev specdojo",
   "npx specdojo init",
+  "git add .",
+  `git commit -m "${getStarted.examples.initCommitMessage}"`,
   "npm run orch:opus",
 ];
 ---

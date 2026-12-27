@@ -73,7 +73,8 @@ npm run preview
 | `src/i18n/`                                   | 日本語と英語の文言の辞書と、その型                                     |
 | `src/components/SiteHeader.astro`             | サイトのヘッダー                                                       |
 | `src/components/SiteFooter.astro`             | サイトのフッター                                                       |
-| `src/components/Tabs.astro`                   | 始め方のタブと、切り替え用のインラインスクリプト                       |
+| `src/components/Tabs.astro`                   | 始め方のページで使うタブと、切り替え用のインラインスクリプト           |
+| `src/components/EnvironmentTabs.astro`        | 初期設定の「手元の端末」と「Dev Container（推奨）」のタブ              |
 | `src/components/Dialog.astro`                 | あなたとオーケストレーターの会話の例                                   |
 | `src/components/MovedAnchors.astro`           | 別のページへ移した節の、以前のページ内リンクを移した先へ送るスクリプト |
 | `src/components/sections/Hero.astro`          | Hero と、始め方への導線                                                |

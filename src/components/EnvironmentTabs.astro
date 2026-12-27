@@ -1,0 +1,71 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+import { getEnvironmentSetupGuideUrl } from "../lib/links";
+import Tabs from "./Tabs.astro";
+
+interface Props {
+  lang: Locale;
+  /** ページの中で重ならない ID。 */
+  id: string;
+  /** 初期設定のコマンド。Dev Container では --devcontainer を足す。 */
+  initCommand: string;
+  /** 作られたファイルを commit するコマンド。コンテナを作る前に実行する。 */
+  commitCode: readonly string[];
+}
+
+const { lang, id, initCommand, commitCode } = Astro.props;
+const { environments } = getDictionary(lang).getStarted;
+
+const containerCode = [
+  `# ${environments.devcontainer.hostComment}`,
+  `${initCommand} --devcontainer`,
+  ...commitCode,
+  "bash .specdojo/host/devcontainer-tmux.sh .",
+  "",
+  `# ${environments.devcontainer.gitComment}`,
+  'git config --global user.name "Your Name"',
+  'git config --global user.email "you@example.com"',
+  "",
+  `# ${environments.devcontainer.loginComment}`,
+  "claude",
+];
+---
+
+<Tabs
+  id={id}
+  label={environments.label}
+  items={[
+    { key: "local", label: environments.local.tab },
+    { key: "devcontainer", label: environments.devcontainer.tab },
+  ]}
+  headingTag="h6"
+  compact
+>
+  <Fragment slot="local">
+    <p class="text-body-medium text-on-surface-variant">
+      {environments.local.body}
+    </p>
+    <pre class="mt-3 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{[initCommand, ...commitCode].join("\n")}</code></pre>
+  </Fragment>
+  <Fragment slot="devcontainer">
+    <p class="text-body-medium text-on-surface-variant">
+      {environments.devcontainer.body}
+    </p>
+    <pre class="mt-3 overflow-x-auto rounded-small bg-inverse-surface p-4 text-body-medium text-inverse-on-surface"><code>{containerCode.join("\n")}</code></pre>
+    <ul class="mt-3 list-disc space-y-2 pl-5 text-body-medium text-on-surface-variant">
+      {environments.devcontainer.notes.map((note) => (
+        <li>{note}</li>
+      ))}
+      <li>
+        {environments.devcontainer.guideBefore}
+        <a
+          href={getEnvironmentSetupGuideUrl(lang)}
+          class="text-primary underline"
+        >
+          {environments.devcontainer.guideLink}
+        </a>
+        {environments.devcontainer.guideAfter}
+      </li>
+    </ul>
+  </Fragment>
+</Tabs>
