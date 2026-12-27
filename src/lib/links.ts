@@ -9,6 +9,8 @@ const directoryLayoutPath =
   "specdojo/references/directory-layout-reference.html";
 const orchestratorGuidePath =
   "specdojo/guides/orchestrator-operation-guide.html";
+const philosophyPath = "specdojo/philosophy/specdojo-philosophy.html";
+const ryuGuidePath = "specdojo/guides/ryu-guide.html";
 
 /** 表示する言語の文書サイトのトップページの URL を返す。 */
 export function getDocsBase(lang: Locale): string {
@@ -43,6 +45,16 @@ export function getDirectoryLayoutUrl(lang: Locale): string {
 /** 表示する言語のオーケストレーター運用ガイドの URL を返す。 */
 export function getOrchestratorGuideUrl(lang: Locale): string {
   return `${getDocsBase(lang)}${orchestratorGuidePath}`;
+}
+
+/** 表示する言語の SpecDojo の理念の URL を返す。 */
+export function getPhilosophyUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${philosophyPath}`;
+}
+
+/** 表示する言語の流（Ryu）のガイドの URL を返す。 */
+export function getRyuGuideUrl(lang: Locale): string {
+  return `${getDocsBase(lang)}${ryuGuidePath}`;
 }
 
 export const githubUrl = "https://github.com/specdojo/specdojo-cli";

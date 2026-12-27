@@ -12,6 +12,21 @@ export const en: Dictionary = {
     description:
       "SpecDojo is a dojo for Continuous Specification Engineering (CSpE). By recording decisions and their reasons, giving them form as deliverables for needs, specifications, and designs, and continuing to sharpen them in step with changes, it supports development that does not increase comprehension debt.",
   },
+  startPage: {
+    meta: {
+      title:
+        "Get started with SpecDojo — Start in 5 steps, then run the cycle in 4 steps",
+      description:
+        "Using a landing page under development as an example, try SpecDojo in order: install it, file items in conversation, have AI execute them, check the results, and record the next improvement.",
+    },
+  },
+  comparePage: {
+    meta: {
+      title: "How SpecDojo differs from other tools",
+      description:
+        "How SpecDojo differs from plan mode in Claude Code and Codex, GitHub Issues, Spec Kit, OpenSpec, Kiro, and others, and how to combine them.",
+    },
+  },
   header: {
     docs: "Docs",
     switchLanguage: "Japanese",
@@ -141,6 +156,7 @@ export const en: Dictionary = {
         body: "When you switch sessions or LLMs, keep what is in progress and the points to watch. Close it when the next session has read and received it.",
       },
     },
+    moreTypes: "See the other 6 types",
     ticketNotes: [
       "Filing creates a register ticket (Markdown) for each item. The register ticket is the authoritative record.",
       "The list is generated from the register tickets. Connect todos that have to go in order with depends_on (--depends-on in the CLI), and execution of the later items is held until the preceding items are done / decided.",
@@ -152,6 +168,7 @@ export const en: Dictionary = {
     heading: "FAQ",
     linkSeparator: " ",
     detailsLink: "Details",
+    compareLink: "See all the differences from other tools",
     items: {
       planMode: {
         question: "How is it different from plan mode in Claude Code or Codex?",
@@ -206,6 +223,17 @@ export const en: Dictionary = {
     summary:
       "AI builds. People understand. Decisions and results carry forward.",
     note: "The specific features for execution, verification, and approval, and the scope of automation, vary depending on the version and settings you use.",
+  },
+  startSummary: {
+    install: {
+      title: "Install and launch",
+      body: "Run these in a repository for your records, with Git and npm already initialized.",
+      note: "npm run orch:opus uses Claude Code. The steps page covers how to use other AIs and how to prepare the repository.",
+    },
+    talk: {
+      title: "Then just say what you want to do",
+    },
+    stepsAction: "See the steps",
   },
   getStarted: {
     eyebrow: "Let's get started",
@@ -487,66 +515,18 @@ May I proceed?`,
   roadmap: {
     eyebrow: "What you can do now, and beyond",
     heading: "What's next",
-    introduction:
-      "The register is the entry point for handling records, decisions, and work one item at a time. From there, it goes on to expand into planning and execution with schedule, recurring work with routine + job, and managing the quality of deliverables with kata. The register, schedule, and routine + job, which are available now, are shown here in the flow of the same cycle.",
-    matrixLabel: "PDCA matrix showing what's next for SpecDojo",
-    availableNow: "Available now",
-    partlyAvailable: "Partly available, expanding",
-    phaseSeparator: ": ",
-    phases: {
-      plan: "Record",
-      do: "Give it form",
-      check: "Keep sharpening (assess)",
-      action: "Keep sharpening (finalize and improve)",
+    now: {
+      title: "Available now",
+      body: "Handle records, decisions, and work one item at a time with the register, and run work to a plan with schedule and at set times with routine + job. You can also reference and create kata, grade with grade, and execute by approach.",
     },
-    steps: {
-      register: [
-        "File what you notice",
-        "AI executes it",
-        "A person checks it",
-        "Keep it as done. Fix it if necessary",
-      ],
-      schedule: [
-        "Line up the deliverables to create in a plan",
-        "Execute them in order",
-        "Assess the quality and check",
-        "Finalize and go on to the next iteration",
-      ],
-      routine: [
-        "Decide what is checked, when, and by whom",
-        "Execute automatically at the set time",
-        "The AI you designated checks it",
-        "Take in only what passes, and resume from where it left off",
-      ],
+    next: {
+      title: "What we are expanding",
+      body: "We will build up the mechanisms for maintaining deliverables, such as by expanding the kata. Not all kata are in place yet. Check the documentation and release information for the latest scope.",
     },
-    craft: {
-      heading: "Sharpening how things are made, too",
-      introduction:
-        "The PDCA above is the flow for running work. What supports the quality of deliverables within that flow is kata, Waza (technique), and Ryu (approach). The ways of running work (register, schedule, and routine + job) are available now. Referencing and creating kata, grading with grade, and execution by approach are also available now. From here on, we will build up the mechanisms for maintaining deliverables, such as by expanding the kata.",
-      items: [
-        {
-          title: "Kata",
-          body: "They bring together rules, how-tos, finished examples, and templates to support the quality of deliverables. They give you clues about what to write, how to create it, and what form to finish it in.",
-        },
-        {
-          title: "Waza",
-          body: "It connects recording, execution, and assessment to move work forward. The register, schedule, and routine + job are the ways of running that work.",
-        },
-        {
-          title: "Ryu",
-          body: "You choose how to proceed according to the purpose and how well the kata are prepared. You decide how far to rely on kata as clues when creating deliverables.",
-        },
-      ],
-      closing:
-        "Not just running the work, but sharpening how things are made, too. Prepare the kata, execute with Waza, and grow deliverables with the Ryu that suits the purpose.",
-    },
-    cspe: {
-      eyebrow: "The field SpecDojo practices",
-      heading: "CSpE (Continuous Specification Engineering)",
-      definition:
-        "Rather than “completing” specifications once, keep maintaining the relationships among needs, decisions, deliverables, and verification as things change. Continuous Specification Engineering (CSpE) is the field of preparing the specifications and designs needed to build and operate a product as a system of deliverables that can reference each other, recording decisions and their reasons, creating the deliverables in line with kata and checking their quality by grading, and continuing to maintain them in step with changes during operation as well. Spec-Dō (the way of specification) is the nickname for this field, and SpecDojo is its dojo.",
-      availability:
-        "The register, schedule, and routine + job are available now. Referencing and creating kata, grading with grade, and execution by approach are also available now. Not all kata are in place, and expanding the kata is still to come. Availability is updated over time, so check the documentation and release information for the latest scope.",
+    links: {
+      overview: "SpecDojo overview",
+      ryu: "Ways to proceed that suit your purpose (Ryu)",
+      cspe: "The thinking behind Continuous Specification Engineering (CSpE)",
     },
   },
   closing: {
@@ -558,7 +538,6 @@ May I proceed?`,
     githubAction: "View on GitHub",
   },
   supplement: {
-    eyebrow: "More details",
     heading: "How it differs from other tools",
     planMode: {
       heading: "When to use plan mode and when to use the register",

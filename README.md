@@ -58,32 +58,37 @@ npm run preview
 
 ## 4. 構成
 
-| パス                                          | 内容                                                            |
-| --------------------------------------------- | --------------------------------------------------------------- |
-| `astro.config.mjs`                            | Astro の設定。静的出力と Tailwind CSS の Vite 連携              |
-| `eslint.config.js`                            | ESLint の設定                                                   |
-| `.prettierrc.json`                            | Prettier の設定（Astro と Tailwind CSS の plugin）              |
-| `src/assets/mascot/dojo-otter.webp`           | Hero に表示する暫定のマスコット画像                             |
-| `src/styles/global.css`                       | Tailwind CSS の読み込みと Material 3 のテーマ定義               |
-| `src/layouts/BaseLayout.astro`                | 全ページ共通の HTML の骨組み                                    |
-| `src/pages/index.astro`                       | ヘッダー、10 の節のコンポーネント、フッターを並べるトップページ |
-| `src/pages/en/index.astro`                    | 英語のトップページ。日本語のページと同じ節を同じ順に並べる      |
-| `src/i18n/`                                   | 日本語と英語の文言の辞書と、その型                              |
-| `src/components/SiteHeader.astro`             | サイトのヘッダー                                                |
-| `src/components/SiteFooter.astro`             | サイトのフッター                                                |
-| `src/components/Tabs.astro`                   | 始め方のタブと、切り替え用のインラインスクリプト                |
-| `src/components/sections/Hero.astro`          | Hero と、始め方への導線                                         |
-| `src/components/sections/Problems.astro`      | 理解の負債とは、速くつくるだけでは、SpecDojo の答え             |
-| `src/components/sections/RegisterTypes.astro` | register の考え方と 9 種類の項目                                |
-| `src/components/sections/Faq.astro`           | よくある質問（補足と始め方への「詳しく」のリンク）              |
-| `src/components/sections/Collaboration.astro` | 人が理解し、AI が実行する                                       |
-| `src/components/sections/GetStarted.astro`    | 会話またはコマンドで始める 5 つの手順                           |
-| `src/components/sections/NextSteps.astro`     | ドキュメントサイトで読む次の内容                                |
-| `src/components/sections/Roadmap.astro`       | register・schedule・routine + Job の PDCA マトリクス            |
-| `src/components/sections/Closing.astro`       | 未来の誰かが、理解できるように                                  |
-| `src/components/sections/Supplement.astro`    | 補足: plan モードとの比較と、ほかの道具との違い                 |
-| `src/components/sections/ToolFit.astro`       | 補足の中に置く、困りごとに応じたツールの使い分け                |
-| `src/lib/links.ts`                            | 複数のコンポーネントで使うドキュメントサイトの共通 URL          |
+| パス                                          | 内容                                                                   |
+| --------------------------------------------- | ---------------------------------------------------------------------- |
+| `astro.config.mjs`                            | Astro の設定。静的出力と Tailwind CSS の Vite 連携                     |
+| `eslint.config.js`                            | ESLint の設定                                                          |
+| `.prettierrc.json`                            | Prettier の設定（Astro と Tailwind CSS の plugin）                     |
+| `src/assets/mascot/dojo-otter.webp`           | Hero に表示する暫定のマスコット画像                                    |
+| `src/styles/global.css`                       | Tailwind CSS の読み込みと Material 3 のテーマ定義                      |
+| `src/layouts/BaseLayout.astro`                | 全ページ共通の HTML の骨組み                                           |
+| `src/pages/index.astro`                       | ヘッダー、8 つの節のコンポーネント、フッターを並べるトップページ       |
+| `src/pages/start.astro`                       | 始め方の手順の全体を載せるページ（`/start/`）                          |
+| `src/pages/compare.astro`                     | ほかの道具との違いを載せるページ（`/compare/`）                        |
+| `src/pages/en/`                               | 英語のページ。日本語の各ページと同じ節を同じ順に並べる                 |
+| `src/i18n/`                                   | 日本語と英語の文言の辞書と、その型                                     |
+| `src/components/SiteHeader.astro`             | サイトのヘッダー                                                       |
+| `src/components/SiteFooter.astro`             | サイトのフッター                                                       |
+| `src/components/Tabs.astro`                   | 始め方のタブと、切り替え用のインラインスクリプト                       |
+| `src/components/Dialog.astro`                 | あなたとオーケストレーターの会話の例                                   |
+| `src/components/MovedAnchors.astro`           | 別のページへ移した節の、以前のページ内リンクを移した先へ送るスクリプト |
+| `src/components/sections/Hero.astro`          | Hero と、始め方への導線                                                |
+| `src/components/sections/Problems.astro`      | 理解の負債とは、速くつくるだけでは、SpecDojo の答え                    |
+| `src/components/sections/RegisterTypes.astro` | register の考え方と 9 種類の項目                                       |
+| `src/components/sections/Faq.astro`           | よくある質問（比較と始め方のページへの「詳しく」のリンク）             |
+| `src/components/sections/Collaboration.astro` | 人が理解し、AI が実行する                                              |
+| `src/components/sections/StartSummary.astro`  | トップページの始め方。導入のコマンドと会話の例、手順のページへのボタン |
+| `src/components/sections/GetStarted.astro`    | 始め方のページ: 会話またはコマンドで始める手順の全体                   |
+| `src/components/sections/NextSteps.astro`     | 始め方のページ: ドキュメントサイトで読む次の内容                       |
+| `src/components/sections/Roadmap.astro`       | いま使えることと、これから広げること                                   |
+| `src/components/sections/Closing.astro`       | 未来の誰かが、理解できるように                                         |
+| `src/components/sections/Supplement.astro`    | 比較のページ: plan モードとの比較と、ほかの道具との違い                |
+| `src/components/sections/ToolFit.astro`       | 比較のページの中に置く、困りごとに応じたツールの使い分け               |
+| `src/lib/links.ts`                            | 複数のコンポーネントで使うドキュメントサイトの共通 URL                 |
 
 ## 5. テーマ
 

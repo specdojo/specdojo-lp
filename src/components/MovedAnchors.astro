@@ -1,0 +1,17 @@
+---
+// 別のページへ移した節の、以前のページ内リンク（#run など）を開いたときに、移した先へ送る。
+// 移した先は、その id を持つ要素の data-moved-to に書く。
+// JavaScript が無効な環境では、その要素の中のリンクから移した先へ進める。
+---
+
+<script is:inline>
+  (() => {
+    const follow = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const movedTo = target?.dataset.movedTo;
+      if (movedTo) location.replace(movedTo);
+    };
+    addEventListener("hashchange", follow);
+    follow();
+  })();
+</script>

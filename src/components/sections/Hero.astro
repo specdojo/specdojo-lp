@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 
 import dojoOtter from "../../assets/mascot/dojo-otter.webp";
-import { getDictionary, type Locale } from "../../i18n";
+import { getDictionary, pagePaths, type Locale } from "../../i18n";
 import { getQuickStartUrl } from "../../lib/links";
 
 interface Props {
@@ -37,13 +37,13 @@ const { hero } = getDictionary(lang);
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a
-          href="#start"
+          href={pagePaths.start[lang]}
           class="inline-flex items-center rounded-full bg-primary px-6 py-2.5 text-label-large text-on-primary shadow-elevation-1 hover:shadow-elevation-2"
         >
           {hero.startAction}
         </a>
         <a
-          href="#run"
+          href={`${pagePaths.start[lang]}#run`}
           class="inline-flex items-center rounded-full bg-secondary px-6 py-2.5 text-label-large text-on-secondary shadow-elevation-1 hover:shadow-elevation-2"
         >
           {hero.runAction}
