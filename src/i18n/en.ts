@@ -228,7 +228,7 @@ export const en: Dictionary = {
     install: {
       title: "Install and launch",
       body: "Run these in a repository for your records, with Git and npm already initialized.",
-      note: "npm run orch:opus uses Claude Code. The steps page covers how to use other AIs and how to prepare the repository.",
+      note: "npm run orch:opus uses Claude Code. The steps page covers how to start in a Dev Container (recommended), how to use other AIs, and how to prepare the repository.",
     },
     talk: {
       title: "Then just say what you want to do",
@@ -256,6 +256,11 @@ export const en: Dictionary = {
           title: "Claude Code, installed and logged in",
           body: "You need it when you work through conversation and when you have AI execute work. npm run orch:opus launches claude via specdojo orchestrator launch --provider claude. If you choose another provider, prepare its CLI.",
         },
+        {
+          title:
+            "To start with a Dev Container: Docker and the Dev Container CLI",
+          body: "Start Docker, and install the Dev Container CLI with npm install -g @devcontainers/cli. On Windows, use a WSL 2 terminal. Claude Code is also installed in the container, and you log in there.",
+        },
       ],
     },
     layout: {
@@ -278,6 +283,30 @@ export const en: Dictionary = {
       conversation: "Start with a conversation",
       command: "Start with commands (reference)",
     },
+    environments: {
+      label: "Working environment",
+      local: {
+        tab: "Your own terminal",
+        body: "Run it as is in the terminal you are using now.",
+      },
+      devcontainer: {
+        tab: "Dev Container (recommended)",
+        body: "Create a container with the tools you need, and work in tmux inside it. If there is no container yet, the last bash command creates one before entering tmux. The first time takes a while. From the next step on, run everything in this tmux session.",
+        hostComment: "Run in your own terminal",
+        gitComment:
+          "First time only: set your Git name and email address in tmux",
+        loginComment: "First time only: launch Claude Code in tmux and log in",
+        notes: [
+          "Set your Git name and email address inside the container too, separately from your own terminal. Without them, the first commit stops.",
+          "Creating the container adds .devcontainer/devcontainer-lock.json. It pins the versions of the tools installed in the container, so commit it together with the project settings in the next step.",
+          "Your work continues even if you close the terminal. The same bash command takes you back to where you were.",
+          "If you also use a local LLM or scheduled runs, add --devcontainer-preset full to init.",
+        ],
+        guideBefore: "For preparation and troubleshooting, see the ",
+        guideLink: "Environment Setup Guide",
+        guideAfter: ".",
+      },
+    },
     startGroup: "Start in 5 steps",
     runGroup: "Run the cycle in 4 steps",
     speakers: {
@@ -292,7 +321,9 @@ export const en: Dictionary = {
       mobileFaqTitle: "Make the FAQ answers easier to read on smartphones",
       faqConclusion:
         "Added an FAQ section and answered 5 questions that come up often in inquiries",
-      commitMessage: "chore: install SpecDojo",
+      initCommitMessage: "chore: install SpecDojo",
+      projectCommitMessage: "chore: add project prj-0001",
+      connectCommitMessage: "chore: connect landing-page and keep filed items",
       docsLintComment: "Optional: to add checks for SpecDojo documents",
       docsSiteComment: "Optional: to build a documentation site",
       reposComment:
@@ -325,11 +356,11 @@ export const en: Dictionary = {
     conversation: {
       init: {
         title: "Do the initial setup",
-        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec), Dev Container, and Git hooks when you need them. ${docsLintNote}`,
+        body: `The interactive init asks only three questions: language, provider (the AI you use), and nickname. The language you choose is used from then on for the screens, the kata, and the text the CLI writes. The orchestrator's instructions, skills, and launch scripts are created, along with an empty projects entry. The nickname is saved in your local settings, outside Git management. Commit the created files to main yourself, as the shared foundation. You create the project (its ID is prj-0001), the register, and the human member roster through conversation, after launching the orchestrator in the next step. You can add the AI execution settings (exec) and Git hooks when you need them. Choose one of the working environments below. You can also add a Dev Container later. ${docsLintNote}`,
       },
       launch: {
         title: "Launch the orchestrator",
-        body: "SpecDojo includes an interactive orchestrator that turns conversation into CLI operations. Launch it with the script added in the initial setup, and create the project in the conversation after launch. If you chose another provider, launch it with the following script.",
+        body: "SpecDojo includes an interactive orchestrator that turns conversation into CLI operations. Launch it with the script added in the initial setup, and in the conversation after launch, create the project and project/prj-0001/develop, the integration branch that gathers its records. The orchestrator does not commit to main. If you chose another provider, launch it with the following script.",
         dialog: [
           {
             you: "I want to start the Landing page improvements project in this repository. Create the project.",
@@ -338,6 +369,13 @@ export const en: Dictionary = {
             orchestrator: `I'll create the project.
 - Details: I'll run config init --project prj-0001 --name "Landing page improvements" to create the project settings, the register, and the human member roster.
 - Impact: This creates new settings files and register files. Nothing is committed at this point.
+May I proceed?`,
+          },
+          { you: "Yes, please." },
+          {
+            orchestrator: `The project is created. Next, I'll create the integration branch.
+- Details: I'll create project/prj-0001/develop from main, switch to it, and commit the project settings there.
+- Impact: From now on, records and the results of work gather in this branch. I won't commit to main.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -353,7 +391,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 todo.
 - Details: The type is todo, and the title is “Add a frequently asked questions (FAQ) section to the landing page”.
-- Impact: This creates a register ticket and an event in the project's register. Nothing is committed at this point.
+- Impact: This creates a register ticket and an event in the project's register, and commits them to project/prj-0001/develop.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -369,7 +407,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 issue and build the register list.
 - Details: The type is issue, and the title is “No image (OGP) to display when shared on social media”.
-- Impact: This creates a register ticket and an event in the project's register, and updates the list and logs. Nothing is committed at this point.
+- Impact: This creates a register ticket and an event in the project's register, and commits them to project/prj-0001/develop. It also updates the list and logs.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -377,7 +415,7 @@ May I proceed?`,
       },
       connectRepo: {
         title: "Connect the landing page repository",
-        body: "Declare the landing page under development (landing-page) in repos in the settings. AI can read and write only the repositories you have declared. After adding it, relaunch the orchestrator. AI works in a work area created from committed content, so commit the settings and register tickets you have made so far.",
+        body: "Declare the landing page under development (landing-page) in repos in the settings. AI can read and write only the repositories you have declared. After adding it, relaunch the orchestrator. AI works in a work area created from committed content, so the settings change is committed too.",
         dialog: [
           {
             you: "Connect the landing page repository ../landing-page to this project.",
@@ -385,7 +423,7 @@ May I proceed?`,
           {
             orchestrator: `I'll connect the landing page repository to the project.
 - Details: I'll add it to repos in specdojo.config.json with the name landing-page, the path ../landing-page, and main as the integration branch.
-- Impact: This updates the project's settings file, and commits the settings and register tickets made so far to the project repository. The landing page repository itself is not changed.
+- Impact: This updates the project's settings file and commits it to project/prj-0001/develop. The landing page repository itself is not changed.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -421,7 +459,7 @@ May I proceed?`,
       },
       check: {
         title: "Check it (Check)",
-        body: "Read the verification results for each done criterion in the report AI put together, and run landing-page locally to check how the FAQ looks.",
+        body: "Read the verification results for each done criterion in the report AI put together, and run landing-page locally to check how the FAQ looks. A Dev Container publishes only port 5173. With Astro or Vite, run npm --prefix ../landing-page run dev -- --host --port 5173 and open http://localhost:5173.",
         dialog: [
           { you: "Show me the report." },
           {
@@ -440,7 +478,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 improvement todo and mark the FAQ item as done.
 - Details: I'll file “Make the FAQ answers easier to read on smartphones” as a todo, and specify the original FAQ item as the preceding item with depends_on. In the FAQ item, I'll record the conclusion “Added an FAQ section and answered 5 questions that come up often in inquiries”.
-- Impact: This updates the register tickets, events, list, and logs in the project's register, and makes 2 commits to develop. The landing page repository is not changed.
+- Impact: This updates the register tickets, events, list, and logs in the project's register, and makes 2 commits to the integration branch project/prj-0001/develop. The landing page repository is not changed.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -453,11 +491,11 @@ May I proceed?`,
     command: {
       init: {
         title: "Do the initial setup",
-        body: `If you work only with commands, add --yes to skip the questions, and create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec) up front. This gives you all the settings you need before filing and exec run. Adding --kata-locale en makes the screens and the kata English. ${docsLintNote}`,
+        body: `Answer the three questions of init (language, provider, and nickname), and commit the created files to main as the shared foundation. Answer en for the language, so that the screens and the kata are in English, and claude for the provider. Choose one of the working environments below. ${docsLintNote}`,
       },
       launch: {
-        title: "Launch the orchestrator",
-        body: "You don't need this when you work with commands (this step is only for working through conversation).",
+        title: "Create the project and the integration branch",
+        body: "Create project/prj-0001/develop, the integration branch that gathers the records, from main and switch to it. On that branch, create the project (its ID is prj-0001), the register, the human member roster, and the AI execution settings (--exec). This gives you all the settings you need before filing and exec run. You don't need to launch the orchestrator.",
       },
       fileTodo: {
         title: "File what you want to add to the landing page (Plan)",
@@ -477,7 +515,7 @@ May I proceed?`,
       },
       check: {
         title: "Check it (Check)",
-        body: "The item moves to waiting for confirmation (review). The plan and report are kept under execution/runs/register/. Read the results for each done criterion in the report, and run landing-page to check the FAQ.",
+        body: "The item moves to waiting for confirmation (review). The plan and report are kept under execution/runs/register/. Read the results for each done criterion in the report, and run landing-page to check the FAQ. A Dev Container publishes only port 5173. With Astro or Vite, add -- --host --port 5173 to the end of the command below, and open http://localhost:5173.",
       },
       improve: {
         title: "Keep it as done and record the next improvement (Action)",
