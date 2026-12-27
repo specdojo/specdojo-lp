@@ -293,9 +293,12 @@ export const en: Dictionary = {
         tab: "Dev Container (recommended)",
         body: "Create a container with the tools you need, and work in tmux inside it. If there is no container yet, the last bash command creates one before entering tmux. The first time takes a while. From the next step on, run everything in this tmux session.",
         hostComment: "Run in your own terminal",
+        gitComment:
+          "First time only: set your Git name and email address in tmux",
         loginComment: "First time only: launch Claude Code in tmux and log in",
         notes: [
-          "Set your Git name and email address both in your own terminal and inside the container.",
+          "Set your Git name and email address inside the container too, separately from your own terminal. Without them, the first commit stops.",
+          "Creating the container adds .devcontainer/devcontainer-lock.json. It pins the versions of the tools installed in the container, so commit it together with the project settings in the next step.",
           "Your work continues even if you close the terminal. The same bash command takes you back to where you were.",
           "If you also use a local LLM or scheduled runs, add --devcontainer-preset full to init.",
         ],
@@ -388,7 +391,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 todo.
 - Details: The type is todo, and the title is “Add a frequently asked questions (FAQ) section to the landing page”.
-- Impact: This creates a register ticket and an event in the project's register. Nothing is committed at this point.
+- Impact: This creates a register ticket and an event in the project's register, and commits them to project/prj-0001/develop.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -404,7 +407,7 @@ May I proceed?`,
           {
             orchestrator: `I'll file 1 issue and build the register list.
 - Details: The type is issue, and the title is “No image (OGP) to display when shared on social media”.
-- Impact: This creates a register ticket and an event in the project's register, and updates the list and logs. Nothing is committed at this point.
+- Impact: This creates a register ticket and an event in the project's register, and commits them to project/prj-0001/develop. It also updates the list and logs.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -412,7 +415,7 @@ May I proceed?`,
       },
       connectRepo: {
         title: "Connect the landing page repository",
-        body: "Declare the landing page under development (landing-page) in repos in the settings. AI can read and write only the repositories you have declared. After adding it, relaunch the orchestrator. AI works in a work area created from committed content, so commit the settings and register tickets you have made so far.",
+        body: "Declare the landing page under development (landing-page) in repos in the settings. AI can read and write only the repositories you have declared. After adding it, relaunch the orchestrator. AI works in a work area created from committed content, so the settings change is committed too.",
         dialog: [
           {
             you: "Connect the landing page repository ../landing-page to this project.",
@@ -420,7 +423,7 @@ May I proceed?`,
           {
             orchestrator: `I'll connect the landing page repository to the project.
 - Details: I'll add it to repos in specdojo.config.json with the name landing-page, the path ../landing-page, and main as the integration branch.
-- Impact: This updates the project's settings file, and commits the settings and register tickets made so far to the project repository. The landing page repository itself is not changed.
+- Impact: This updates the project's settings file and commits it to project/prj-0001/develop. The landing page repository itself is not changed.
 May I proceed?`,
           },
           { you: "Yes, please." },
@@ -456,7 +459,7 @@ May I proceed?`,
       },
       check: {
         title: "Check it (Check)",
-        body: "Read the verification results for each done criterion in the report AI put together, and run landing-page locally to check how the FAQ looks.",
+        body: "Read the verification results for each done criterion in the report AI put together, and run landing-page locally to check how the FAQ looks. A Dev Container publishes only port 5173. With Astro or Vite, run npm --prefix ../landing-page run dev -- --host --port 5173 and open http://localhost:5173.",
         dialog: [
           { you: "Show me the report." },
           {
@@ -512,7 +515,7 @@ May I proceed?`,
       },
       check: {
         title: "Check it (Check)",
-        body: "The item moves to waiting for confirmation (review). The plan and report are kept under execution/runs/register/. Read the results for each done criterion in the report, and run landing-page to check the FAQ.",
+        body: "The item moves to waiting for confirmation (review). The plan and report are kept under execution/runs/register/. Read the results for each done criterion in the report, and run landing-page to check the FAQ. A Dev Container publishes only port 5173. With Astro or Vite, add -- --host --port 5173 to the end of the command below, and open http://localhost:5173.",
       },
       improve: {
         title: "Keep it as done and record the next improvement (Action)",

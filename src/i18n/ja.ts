@@ -294,10 +294,13 @@ export const ja = {
         tab: "Dev Container（推奨）",
         body: "必要な道具の入ったコンテナを作り、その中の tmux で作業します。コンテナがまだ無ければ、最後の bash のコマンドが作ってから tmux に入ります。初回は時間がかかります。次の手順からは、この tmux の中で実行します。",
         hostComment: "手元の端末で実行する",
+        gitComment:
+          "初回だけ: tmux の中で Git の名前とメールアドレスを設定する",
         loginComment:
           "初回だけ: tmux の中で Claude Code を起動し、ログインする",
         notes: [
-          "Git の名前とメールアドレスは、手元の端末とコンテナの中のそれぞれで設定します。",
+          "Git の名前とメールアドレスは、手元の端末とは別に、コンテナの中でも設定します。無いと、最初の commit で止まります。",
+          "コンテナを作ると .devcontainer/devcontainer-lock.json ができます。コンテナに入れる道具の版をそろえるファイルなので、次の手順でプロジェクトの設定と一緒に commit します。",
           "端末を閉じても作業は続きます。同じ bash のコマンドで、元の画面に戻れます。",
           "ローカル LLM・定期実行も使う場合は、init に --devcontainer-preset full を付けます。",
         ],
@@ -393,7 +396,7 @@ export const ja = {
           {
             orchestrator: `todo を 1 件起票します。
 ・中身: 種類は todo、タイトルは「LP によくある質問（FAQ）の節を加える」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成します。この時点では commit しません。
+・影響: プロジェクトの登録簿に個票とイベントを作成し、project/prj-0001/develop へ commit します。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -409,7 +412,7 @@ export const ja = {
           {
             orchestrator: `issue を 1 件起票し、登録簿の一覧を作ります。
 ・中身: 種類は issue、タイトルは「SNS で共有したときに表示される画像（OGP）がない」です。
-・影響: プロジェクトの登録簿に個票とイベントを作成し、一覧とログを更新します。この時点では commit しません。
+・影響: プロジェクトの登録簿に個票とイベントを作成し、project/prj-0001/develop へ commit します。一覧とログも更新します。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -417,7 +420,7 @@ export const ja = {
       },
       connectRepo: {
         title: "LP のリポジトリをつなぐ",
-        body: "開発中の LP（landing-page）を、設定の repos に宣言します。宣言したリポジトリだけを、AI が読み書きできます。追加したらオーケストレーターを起動し直します。AI の作業は commit 済みの内容から作る作業領域で行うため、ここまでの設定と個票は commit しておきます。",
+        body: "開発中の LP（landing-page）を、設定の repos に宣言します。宣言したリポジトリだけを、AI が読み書きできます。追加したらオーケストレーターを起動し直します。AI の作業は commit 済みの内容から作る作業領域で行うため、設定の変更も commit します。",
         dialog: [
           {
             you: "LP のリポジトリ ../landing-page を、このプロジェクトにつないで。",
@@ -425,7 +428,7 @@ export const ja = {
           {
             orchestrator: `LP のリポジトリをプロジェクトにつなぎます。
 ・中身: specdojo.config.json の repos に、名前 landing-page、パス ../landing-page、統合先 main として追加します。
-・影響: プロジェクトの設定ファイルを更新し、ここまでの設定と個票をプロジェクトのリポジトリへ commit します。LP のリポジトリ自体は変更しません。
+・影響: プロジェクトの設定ファイルを更新し、project/prj-0001/develop へ commit します。LP のリポジトリ自体は変更しません。
 よろしいですか？`,
           },
           { you: "お願いします。" },
@@ -461,7 +464,7 @@ export const ja = {
       },
       check: {
         title: "確かめる（Check）",
-        body: "AI がまとめた報告で完了条件ごとの検証結果を読み、landing-page を手元で動かして FAQ の表示を確かめます。",
+        body: "AI がまとめた報告で完了条件ごとの検証結果を読み、landing-page を手元で動かして FAQ の表示を確かめます。Dev Container から外に公開しているのは 5173 番だけです。Astro や Vite なら npm --prefix ../landing-page run dev -- --host --port 5173 で動かし、http://localhost:5173 を開きます。",
         dialog: [
           { you: "報告を見せて。" },
           {
@@ -517,7 +520,7 @@ export const ja = {
       },
       check: {
         title: "確かめる（Check）",
-        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。",
+        body: "項目は確認待ち（review）になります。計画と報告は execution/runs/register/ 配下に残ります。報告で完了条件ごとの結果を読み、landing-page を動かして FAQ を確かめます。Dev Container から外に公開しているのは 5173 番だけです。Astro や Vite なら、下のコマンドの後ろに -- --host --port 5173 を付けて動かし、http://localhost:5173 を開きます。",
       },
       improve: {
         title: "完了として残し、次の改善を記す（Action）",
