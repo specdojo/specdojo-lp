@@ -5,17 +5,13 @@ import {
   getDirectoryLayoutUrl,
   getOrchestratorGuideUrl,
 } from "../../lib/links";
+import type { DialogLine } from "../Dialog.astro";
+import Dialog from "../Dialog.astro";
 import Tabs from "../Tabs.astro";
 
 interface Props {
   lang: Locale;
 }
-
-// 会話の発言は、話者をキーにして持つ。
-type DialogLine = {
-  readonly you?: string;
-  readonly orchestrator?: string;
-};
 
 type Step = {
   title: string;
@@ -35,7 +31,6 @@ const { getStarted } = getDictionary(lang);
 const {
   prerequisites,
   layout,
-  speakers,
   examples,
   providers,
   install,
@@ -182,8 +177,8 @@ const commandGroups: StepGroup[] = [
 ];
 ---
 
-<section id="start" class="mt-20">
-  <p class="text-label-large text-primary">{getStarted.eyebrow}</p>
+<section id="start">
+  <h1 class="text-headline-medium text-on-surface">{getStarted.eyebrow}</h1>
   <p class="mt-2 text-title-large text-on-surface">{getStarted.lead}</p>
   <p class="mt-2 text-body-large text-on-surface">{getStarted.firstItem}</p>
   <h2 class="mt-8 text-headline-medium text-on-surface">
@@ -290,28 +285,7 @@ const commandGroups: StepGroup[] = [
                     </tbody>
                   </table>
                 )}
-                {step.dialog && (
-                  <ul class="mt-4 space-y-3">
-                    {step.dialog.map((line) => (
-                      <li
-                        class={
-                          line.you !== undefined
-                            ? "ml-auto max-w-[85%] rounded-large bg-primary-container p-4 text-on-primary-container"
-                            : "mr-auto max-w-[85%] rounded-large bg-surface-container-highest p-4 text-on-surface"
-                        }
-                      >
-                        <p class="text-label-medium">
-                          {line.you !== undefined
-                            ? speakers.you
-                            : speakers.orchestrator}
-                        </p>
-                        <p class="mt-1 whitespace-pre-line text-body-medium">
-                          {line.you ?? line.orchestrator}
-                        </p>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                {step.dialog && <Dialog lang={lang} lines={step.dialog} />}
               </li>
             ))}
           </ol>

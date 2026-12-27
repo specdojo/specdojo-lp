@@ -1,18 +1,34 @@
 ---
-import { getDictionary, type Locale } from "../../i18n";
+import { getDictionary, pagePaths, type Locale } from "../../i18n";
 
 interface Props {
   lang: Locale;
 }
 
-const { faq } = getDictionary(Astro.props.lang);
+const { lang } = Astro.props;
+const { faq } = getDictionary(lang);
+const start = pagePaths.start[lang];
+const compare = pagePaths.compare[lang];
 
+// id は、詳しい説明をこのページに載せていたときのページ内リンクの名前。
 const faqItems = [
-  { ...faq.items.planMode, href: "#plan-mode" },
-  { ...faq.items.githubIssues, href: "#github-issues" },
-  { ...faq.items.specTools, href: "#tool-fit" },
-  { ...faq.items.existingProject, href: "#start" },
-  { ...faq.items.withoutAgent, href: "#prerequisites" },
+  {
+    ...faq.items.planMode,
+    id: "plan-mode",
+    href: `${compare}#plan-mode`,
+  },
+  {
+    ...faq.items.githubIssues,
+    id: "github-issues",
+    href: `${compare}#github-issues`,
+  },
+  { ...faq.items.specTools, id: "tool-fit", href: `${compare}#tool-fit` },
+  { ...faq.items.existingProject, id: undefined, href: start },
+  {
+    ...faq.items.withoutAgent,
+    id: "prerequisites",
+    href: `${start}#prerequisites`,
+  },
 ];
 ---
 
@@ -20,7 +36,11 @@ const faqItems = [
   <h2 class="text-headline-medium text-on-surface">{faq.heading}</h2>
   <dl class="mt-6 space-y-4">
     {faqItems.map((item) => (
-      <div class="rounded-medium bg-surface-container-low p-6 shadow-elevation-1">
+      <div
+        id={item.id}
+        data-moved-to={item.id && item.href}
+        class="scroll-mt-6 rounded-medium bg-surface-container-low p-6 shadow-elevation-1"
+      >
         <dt class="text-title-medium text-on-surface">{item.question}</dt>
         <dd class="mt-2 text-body-medium text-on-surface-variant">
           {item.answer}
@@ -32,4 +52,9 @@ const faqItems = [
       </div>
     ))}
   </dl>
+  <p id="supplement" data-moved-to={compare} class="mt-4 text-body-medium">
+    <a href={compare} class="text-primary underline">
+      {faq.compareLink}
+    </a>
+  </p>
 </section>

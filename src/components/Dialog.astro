@@ -1,0 +1,36 @@
+---
+import { getDictionary, type Locale } from "../i18n";
+
+// 会話の発言は、話者をキーにして持つ。
+export type DialogLine = {
+  readonly you?: string;
+  readonly orchestrator?: string;
+};
+
+interface Props {
+  lang: Locale;
+  lines: readonly DialogLine[];
+}
+
+const { lang, lines } = Astro.props;
+const { speakers } = getDictionary(lang).getStarted;
+---
+
+<ul class="mt-4 space-y-3">
+  {lines.map((line) => (
+    <li
+      class={
+        line.you !== undefined
+          ? "ml-auto max-w-[85%] rounded-large bg-primary-container p-4 text-on-primary-container"
+          : "mr-auto max-w-[85%] rounded-large bg-surface-container-highest p-4 text-on-surface"
+      }
+    >
+      <p class="text-label-medium">
+        {line.you !== undefined ? speakers.you : speakers.orchestrator}
+      </p>
+      <p class="mt-1 whitespace-pre-line text-body-medium">
+        {line.you ?? line.orchestrator}
+      </p>
+    </li>
+  ))}
+</ul>

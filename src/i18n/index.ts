@@ -12,11 +12,13 @@ export type Dictionary = Widen<typeof ja>;
 export const locales = ["ja", "en"] as const;
 export type Locale = (typeof locales)[number];
 
-/** 各言語のトップページのパス。 */
-export const homePaths: Record<Locale, string> = {
-  ja: "/",
-  en: "/en/",
-};
+/** 各ページの、言語ごとのパス。 */
+export const pagePaths = {
+  home: { ja: "/", en: "/en/" },
+  start: { ja: "/start/", en: "/en/start/" },
+  compare: { ja: "/compare/", en: "/en/compare/" },
+} as const satisfies Record<string, Record<Locale, string>>;
+export type Page = keyof typeof pagePaths;
 
 const dictionaries: Record<Locale, Dictionary> = { ja, en };
 

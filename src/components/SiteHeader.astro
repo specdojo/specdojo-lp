@@ -1,19 +1,20 @@
 ---
-import { getDictionary, homePaths, type Locale } from "../i18n";
+import { getDictionary, pagePaths, type Locale, type Page } from "../i18n";
 import { getDocsBase } from "../lib/links";
 
 interface Props {
   lang: Locale;
+  page: Page;
 }
 
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const { header } = getDictionary(lang);
 const otherLang: Locale = lang === "ja" ? "en" : "ja";
 ---
 
 <header class="bg-surface-container px-6 py-4">
   <div class="mx-auto flex max-w-5xl items-center justify-between gap-4">
-    <a href={homePaths[lang]} class="text-title-large text-on-surface">
+    <a href={pagePaths.home[lang]} class="text-title-large text-on-surface">
       SpecDojo
     </a>
     <div class="flex flex-wrap items-center justify-end">
@@ -24,7 +25,7 @@ const otherLang: Locale = lang === "ja" ? "en" : "ja";
         {header.docs}
       </a>
       <a
-        href={homePaths[otherLang]}
+        href={pagePaths[page][otherLang]}
         hreflang={otherLang}
         class="rounded-full px-4 py-2 text-label-large text-primary hover:bg-primary-container"
       >

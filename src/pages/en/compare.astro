@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import Supplement from "../../components/sections/Supplement.astro";
+import { getDictionary } from "../../i18n";
+
+// 節の並びは、日本語のページ（src/pages/compare.astro）と同じにする。
+const lang = "en";
+const { comparePage } = getDictionary(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  page="compare"
+  title={comparePage.meta.title}
+  description={comparePage.meta.description}
+>
+  <SiteHeader lang={lang} page="compare" />
+  <main class="mx-auto max-w-5xl px-6 py-16">
+    <Supplement lang={lang} />
+  </main>
+  <SiteFooter lang={lang} />
+</BaseLayout>
