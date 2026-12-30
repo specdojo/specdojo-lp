@@ -109,6 +109,7 @@ Material 3 の指針を `src/styles/global.css` の `@theme` に定義してい�
 このリポジトリは MIT ライセンスです。全文は `LICENSE` にあります。
 
 - `src/assets/mascot/dojo-otter.webp` は MIT の対象外とし、転用・改変を許可しません。
+- このマスコット画像は、AI（ChatGPT）で生成した画像です。
 - このマスコット画像は暫定のもので、正式な画像に替える予定です。
 
 ## 7. ブランチと取り込みの運用
